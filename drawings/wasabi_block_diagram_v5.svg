@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000"><rect width="1500" height="1000" fill="#fff"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs>
+<text x="20" y="32" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="18" font-weight="500" fill="#2C2C2A">고추냉이 스마트팜 회로 블록 다이어그램 v5 — 메인 보드 1장 + TEC driver 모듈 2개 (ARCH v3.4, DETAIL_01 v1.3, DETAIL_02 v1.1)</text>
+<rect x="20" y="90" width="180" height="64" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+<text x="30" y="110" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">24 V 어댑터</text>
+<text x="30" y="130" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#5F5E5A">외부 KC 240 W, 잠금형</text>
+<rect x="20" y="300" width="180" height="420" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+<text x="30" y="320" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#042C53">센서 (보드 외부)</text>
+<text x="30" y="340" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">SHT45 ×3 챔버·외기·bay</text>
+<text x="30" y="357" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">  (외기: diff. I²C)</text>
+<text x="30" y="374" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">SCD41 CO₂</text>
+<text x="30" y="391" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">잎 IR 온도, 분광</text>
+<text x="30" y="408" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">화분 온도</text>
+<text x="30" y="425" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">PT1000 수온 (제어용)</text>
+<text x="30" y="442" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">glycol·hot loop 온도</text>
+<text x="30" y="459" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">유량 pulse ×3</text>
+<text x="30" y="476" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">탱크 load cell</text>
+<text x="30" y="493" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">float·tray 수위, 누수</text>
+<text x="30" y="510" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">문 열림, damper 위치</text>
+<text x="30" y="527" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">밸브 end-switch ×2</text>
+<text x="30" y="544" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">분기 밸브 위치 ×2</text>
+<text x="30" y="561" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">hot·glycol NTC (보호)</text>
+<text x="30" y="578" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">LED·cap NTC</text>
+<text x="30" y="595" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">양액 본딩선 (코일)</text>
+<text x="30" y="612" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#185FA5">EC·pH·ORP·DO 탐침</text>
+<rect x="20" y="820" width="180" height="70" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+<text x="30" y="840" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">홈서버 (노트북)</text>
+<text x="30" y="860" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#5F5E5A">MQTT, 사진 업로드</text>
+<rect x="220" y="60" width="920" height="910" rx="10" fill="none" stroke="#5F5E5A" stroke-width="1.2"/>
+<text x="232" y="78" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="13" font-weight="500" fill="#2C2C2A">메인 보드 (4층, 구역 분리, conformal coating)</text>
+<rect x="240" y="90" width="880" height="300" rx="10" fill="none" stroke="#993C1D" stroke-width="1.2"/>
+<text x="252" y="108" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="13" font-weight="500" fill="#4A1B0C">전력 구역</text>
+<rect x="260" y="120" width="210" height="118" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+<text x="270" y="140" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#4A1B0C">입력단</text>
+<text x="270" y="160" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">퓨즈 10 A T, TVS ×2, CM choke</text>
+<text x="270" y="177" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">LM74700 + FET (75 V, 역접)</text>
+<text x="270" y="194" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">LM5069-2: RS 5 mΩ, 45 W</text>
+<text x="270" y="211" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">UVLO 18/20 V, OVLO 30/28 V</text>
+<rect x="490" y="120" width="200" height="118" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+<text x="500" y="140" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#4A1B0C">12 V 부하 driver</text>
+<text x="500" y="160" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">radiator fan 3 (PWM)</text>
+<text x="500" y="177" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">air pump, 순환·배기 fan</text>
+<text x="500" y="194" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">damper</text>
+<text x="500" y="211" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">가지별 PTC</text>
+<rect x="710" y="120" width="190" height="118" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+<text x="720" y="140" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#4A1B0C">모듈 load switch ×2</text>
+<text x="720" y="160" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">LM5069-1 (latch), RS 5 mΩ</text>
+<text x="720" y="177" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">UVLO ← TCO 직렬, EN pull-dn</text>
+<text x="720" y="194" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">정비 모드 무전원화</text>
+<text x="720" y="211" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">bus &lt; 21 V → TEC 상한 축소</text>
+<rect x="920" y="120" width="180" height="118" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+<text x="930" y="140" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#4A1B0C">5 V / 3.3 V</text>
+<text x="930" y="160" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">PGD 이후 순차 enable</text>
+<text x="930" y="177" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">5 V buck 2 A, 3.3 V-D 1 A</text>
+<text x="930" y="194" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">3.3 V-A LDO (센서)</text>
+<text x="930" y="211" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">interlock LDO (24 V 직접)</text>
+<line x1="260" y1="270" x2="1100" y2="270" stroke="#993C1D" stroke-width="4"/>
+<text x="1010" y="262" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#993C1D">24 V bus</text>
+<polyline points="365,238 365,268" fill="none" stroke="#993C1D" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="260" y="292" width="150" height="86" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+<text x="270" y="312" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#4A1B0C">12 V buck</text>
+<text x="270" y="332" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">24 → 12 V, 2 A</text>
+<rect x="420" y="292" width="150" height="86" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+<text x="430" y="312" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#4A1B0C">Heater driver</text>
+<text x="430" y="332" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">HS relay + LS FET</text>
+<text x="430" y="349" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">온도 퓨즈 직렬</text>
+<rect x="580" y="292" width="150" height="86" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+<text x="590" y="312" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#4A1B0C">LED CC ×4</text>
+<text x="590" y="332" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">buck CC, 최대 26 W</text>
+<text x="590" y="349" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">Vf &lt; 21 V</text>
+<rect x="740" y="292" width="170" height="86" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+<text x="750" y="312" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#4A1B0C">Pump·coil fan ×5</text>
+<text x="750" y="332" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">24 V PWM + tach</text>
+<text x="750" y="349" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">soft-start, 순차 기동</text>
+<rect x="920" y="292" width="180" height="86" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="1"/>
+<text x="930" y="312" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#4A1B0C">밸브 driver ×4</text>
+<text x="930" y="332" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">차단: H-bridge ×2</text>
+<text x="930" y="349" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#993C1D">분기: 0~10 V ×2</text>
+<rect x="240" y="410" width="430" height="250" rx="10" fill="none" stroke="#534AB7" stroke-width="1.2"/>
+<text x="252" y="428" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="13" font-weight="500" fill="#26215C">제어 구역</text>
+<rect x="258" y="440" width="200" height="205" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="268" y="460" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#26215C">STM32G474</text>
+<text x="268" y="480" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">TEC 전류 loop ×2 (≤ 50 Hz)</text>
+<text x="268" y="497" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">DAC → V_SET (전류 sink)</text>
+<text x="268" y="514" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">ADC 18, capture 11</text>
+<text x="268" y="531" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">PWM 18, GPIO 약 33</text>
+<text x="268" y="548" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">수온 RTD + 백업 PI</text>
+<text x="268" y="565" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">RESET_REQ (≥ 5 ms 유지)</text>
+<text x="268" y="582" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">RTC + supercap</text>
+<text x="268" y="599" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">SWD / BOOT0·NRST</text>
+<rect x="478" y="440" width="180" height="205" rx="6" fill="#EEEDFE" stroke="#534AB7" stroke-width="1"/>
+<text x="488" y="460" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#26215C">ESP32</text>
+<text x="488" y="480" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">cascade·습도 제어</text>
+<text x="488" y="497" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">feedforward, 정책</text>
+<text x="488" y="514" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">power budget</text>
+<text x="488" y="531" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">I²C: SHT45, SCD41</text>
+<text x="488" y="548" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">EZO 절연 I²C ×4</text>
+<text x="488" y="565" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">MQTT / OTA</text>
+<text x="488" y="582" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">STM32 펌웨어 갱신</text>
+<text x="488" y="599" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#534AB7">카메라 촬영 동기</text>
+<polyline points="458,500 478,500" fill="none" stroke="#534AB7" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="424" y="656" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" fill="#534AB7">UART + CRC</text>
+<rect x="690" y="410" width="430" height="250" rx="10" fill="none" stroke="#A32D2D" stroke-width="1.2"/>
+<text x="702" y="428" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="13" font-weight="500" fill="#501313">Interlock 구역 (MCU 독립, 이산 logic)</text>
+<rect x="708" y="440" width="240" height="205" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1"/>
+<text x="718" y="460" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#501313">검출</text>
+<text x="718" y="480" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">유량·tach missing-pulse</text>
+<text x="718" y="497" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">hot NTC 70 °C, glycol 2 °C</text>
+<text x="718" y="514" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">  (window, open·short trip)</text>
+<text x="718" y="531" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">TCO, MOD_OK A·B</text>
+<text x="718" y="548" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">밸브 end-switch·불일치</text>
+<text x="718" y="565" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">누수·tray, 메인 hot-swap</text>
+<text x="718" y="582" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">본딩 전류 &gt; 1 mA</text>
+<text x="718" y="599" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">heater 수위·유량·과온</text>
+<text x="718" y="616" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">watchdog (갱신 시 연장)</text>
+<rect x="960" y="440" width="145" height="205" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1"/>
+<text x="970" y="460" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#501313">Latch → 출력</text>
+<text x="970" y="480" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">D-FF ×4, CLR = fault</text>
+<text x="970" y="497" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">power-on = trip</text>
+<text x="970" y="514" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">RESET ≥ 1 ms 자격</text>
+<text x="970" y="531" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">EN = Q ∧ ¬FAULT</text>
+<text x="970" y="548" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">EN_A, EN_B</text>
+<text x="970" y="565" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">HEATER_EN, PUMP_OK</text>
+<text x="970" y="582" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#A32D2D">pull-down 1 MΩ</text>
+<polyline points="948,540 958,540" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="240" y="680" width="880" height="270" rx="10" fill="none" stroke="#0F6E56" stroke-width="1.2" stroke-dasharray="7 4"/>
+<text x="252" y="698" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="13" font-weight="500" fill="#04342C">절연 센서 구역 (slot 분리, 탐침 커넥터는 보드 가장자리)</text>
+<rect x="258" y="715" width="200" height="150" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="268" y="735" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#04342C">EC 영역</text>
+<text x="268" y="755" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">절연 DC-DC</text>
+<text x="268" y="772" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">절연 I²C</text>
+<text x="268" y="789" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">EZO-EC (소켓)</text>
+<text x="268" y="806" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">ESD TVS, 차폐</text>
+<rect x="474" y="715" width="200" height="150" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="484" y="735" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#04342C">pH 영역</text>
+<text x="484" y="755" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">절연 DC-DC</text>
+<text x="484" y="772" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">절연 I²C</text>
+<text x="484" y="789" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">EZO-pH (소켓)</text>
+<text x="484" y="806" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">ESD TVS, 차폐 BNC</text>
+<rect x="690" y="715" width="200" height="150" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="700" y="735" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#04342C">ORP 영역</text>
+<text x="700" y="755" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">절연 DC-DC</text>
+<text x="700" y="772" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">절연 I²C</text>
+<text x="700" y="789" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">EZO-ORP (소켓)</text>
+<text x="700" y="806" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">ESD TVS, 차폐 BNC</text>
+<rect x="906" y="715" width="196" height="150" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1"/>
+<text x="916" y="735" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#04342C">DO 영역</text>
+<text x="916" y="755" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">절연 DC-DC</text>
+<text x="916" y="772" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">절연 I²C</text>
+<text x="916" y="789" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">EZO-DO (소켓)</text>
+<text x="916" y="806" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">ESD TVS, 차폐</text>
+<text x="260" y="900" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">4영역 개별 절연, slot 아래 전 층 동박 제거, creepage ≥ 2.5 mm. 양액 기준 전위: 침지 코일 → 시스템 GND 한 점 본딩 (전류 감시는 interlock 구역)</text>
+<text x="260" y="920" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#0F6E56">전력 구역 SW node·인덕터와 최대 이격 (보드 반대편)</text>
+<polyline points="568,645 568,712" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="576" y="673" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" fill="#0F6E56">절연 I²C ×4</text>
+<polyline points="200,122 258,160" fill="none" stroke="#993C1D" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="200,505 256,505" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="220,855 200,855" fill="none" stroke="#5F5E5A" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#a)"/>
+<text x="150" y="848" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" fill="#5F5E5A">Wi-Fi</text>
+<rect x="1170" y="90" width="310" height="250" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+<text x="1180" y="110" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#412402">TEC driver 모듈 A</text>
+<text x="1180" y="130" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">LM5175 DCM+hiccup, 200 kHz SYNC</text>
+<text x="1180" y="147" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">2.0~28.3 V, 5 A, 60 V FET ×4</text>
+<text x="1180" y="164" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">L 15 µH 합금분말 (Isat ≥ 18 A)</text>
+<text x="1180" y="181" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">R_CS 10 mΩ, ISNS 8 mΩ + INA240A1</text>
+<text x="1180" y="198" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">fc 4 kHz: Rc 549 Ω, Cc 330 nF</text>
+<text x="1180" y="215" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">V_SET 전류 sink, 기본 2.0 V</text>
+<text x="1180" y="232" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">OVP 30 V, OC 6.0 A, 음전류 −0.2 A</text>
+<text x="1180" y="249" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">BIAS ← 12 V, LDO ≥ 60 V, ripple ≤ 0.5 %</text>
+<text x="1180" y="266" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">hot 블록 TCO 75 °C → load switch</text>
+<text x="1180" y="283" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">→ TEC string A (potted HP-127 2S)</text>
+<rect x="1170" y="360" width="310" height="250" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="1"/>
+<text x="1180" y="380" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#412402">TEC driver 모듈 B</text>
+<text x="1180" y="400" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">모듈 A와 동일 (호환, 예비 1개)</text>
+<text x="1180" y="417" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">SYNC 180° 위상, BIAS ← 12 V</text>
+<text x="1180" y="434" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">EN_B ← interlock (모듈 pull-down)</text>
+<text x="1180" y="451" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">V_SET_B ← STM32 DAC</text>
+<text x="1180" y="468" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">I_SNS_B, V_OUT_B → STM32</text>
+<text x="1180" y="485" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">hot 블록 TCO 75 °C → load switch</text>
+<text x="1180" y="502" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#854F0B">→ TEC string B (potted HP-127 2S)</text>
+<polyline points="1140,200 1168,200" fill="none" stroke="#854F0B" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<polyline points="1140,470 1168,470" fill="none" stroke="#854F0B" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
+<rect x="1170" y="630" width="310" height="170" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+<text x="1180" y="650" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">구동 부하</text>
+<text x="1180" y="670" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#5F5E5A">Heater 40 W (겨울)</text>
+<text x="1180" y="687" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#5F5E5A">LED 4채널 (상부 cap)</text>
+<text x="1180" y="704" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#5F5E5A">Pump 3 (양액·glycol·hot)</text>
+<text x="1180" y="721" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#5F5E5A">Coil fan 2, radiator fan 3</text>
+<text x="1180" y="738" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#5F5E5A">Air pump, 순환·배기 fan</text>
+<text x="1180" y="755" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#5F5E5A">전동 밸브 4, damper</text>
+<polyline points="1140,715 1168,715" fill="none" stroke="#5F5E5A" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="1170" y="820" width="310" height="110" rx="6" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+<text x="1180" y="840" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#2C2C2A">카메라 (상부 cap)</text>
+<text x="1180" y="860" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#5F5E5A">Pi Zero 2 W + Camera 3 Wide</text>
+<text x="1180" y="877" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#5F5E5A">24 V 급전 → 현지 5 V buck</text>
+<text x="1180" y="894" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#5F5E5A">GPIO 촬영 동기, Wi-Fi 업로드</text>
+<polyline points="1140,875 1168,875" fill="none" stroke="#5F5E5A" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="20" y="985" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" fill="#5F5E5A">IC는 후보 (datasheet 확인 후 확정). 2차 차단: hot 블록 bimetal TCO 75 °C → 모듈 load switch UVLO (수동 소자, MCU·logic 독립). RTC backup은 supercap (배터리 없음). 예비: 메인 보드 1 + TEC 모듈 1.</text>
+</svg>
