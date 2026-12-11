@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1060" viewBox="0 0 1600 1060"><rect width="1600" height="1060" fill="#fff"/>
+<defs><marker id="a_24v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#C0392B"/></marker><marker id="a_12v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D35400"/></marker><marker id="a_5v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B7950B"/></marker><marker id="a_3v3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1E8449"/></marker><marker id="a_sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#444441"/></marker><marker id="a_i2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#185FA5"/></marker><marker id="a_spi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#6C3483"/></marker><marker id="a_flt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#A32D2D"/></marker><marker id="a_ana" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0F6E56"/></marker><marker id="a_gnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2C2C2A"/></marker><marker id="a_pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#993C1D"/></marker></defs>
+<text x="20" y="30" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="18" font-weight="500" fill="#2C2C2A" text-anchor="start">블록 다이어그램 v6 — 4/5 TEC driver 모듈 (LM5175 4-switch buck-boost, string당 1개)</text>
+<rect x="30" y="70" width="190" height="960" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="38" y="87" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">J1 모듈 커넥터</text>
+<text x="38" y="103" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">keyed, GND 먼저 / EN·PRESENT 마지막</text>
+<text x="212" y="114" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#C0392B" text-anchor="end">24 V ×3</text>
+<text x="212" y="154" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#2C2C2A" text-anchor="end">GND ×3 (PGND)</text>
+<text x="212" y="194" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#D35400" text-anchor="end">12 V (BIAS)</text>
+<text x="212" y="684" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#A32D2D" text-anchor="end">EN</text>
+<text x="212" y="764" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#444441" text-anchor="end">V_SET</text>
+<text x="212" y="804" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#444441" text-anchor="end">SYNC</text>
+<text x="212" y="904" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#0F6E56" text-anchor="end">I_SNS</text>
+<text x="212" y="924" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#0F6E56" text-anchor="end">V_OUT_MON</text>
+<text x="212" y="944" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#A32D2D" text-anchor="end">MOD_OK</text>
+<text x="212" y="964" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#0F6E56" text-anchor="end">NTC</text>
+<text x="212" y="989" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#2C2C2A" text-anchor="end">PRESENT (GND strap, 짧은 핀)</text>
+<text x="212" y="1012" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#2C2C2A" text-anchor="end">AGND sense</text>
+<rect x="300" y="80" width="120" height="72" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="1.1"/>
+<text x="308" y="97" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#4A1B0C" text-anchor="start">C_IN</text>
+<text x="308" y="113" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#993C1D" text-anchor="start">50 V 10 µF ×4</text>
+<text x="308" y="127" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#993C1D" text-anchor="start">+ 100 µF hybrid</text>
+<polyline points="220,110 298,110" fill="none" stroke="#C0392B" stroke-width="2.2" marker-end="url(#a_24v)"/>
+<rect x="500" y="80" width="100" height="50" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="1.1"/>
+<text x="508" y="97" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#4A1B0C" text-anchor="start">Q1 (HS1)</text>
+<text x="508" y="113" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#993C1D" text-anchor="start">60 V, ≤ 8 mΩ</text>
+<rect x="500" y="200" width="100" height="50" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="1.1"/>
+<text x="508" y="217" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#4A1B0C" text-anchor="start">Q2 (LS1)</text>
+<text x="508" y="233" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#993C1D" text-anchor="start">60 V</text>
+<rect x="860" y="80" width="100" height="50" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="1.1"/>
+<text x="868" y="97" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#4A1B0C" text-anchor="start">Q4 (HS2)</text>
+<text x="868" y="113" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#993C1D" text-anchor="start">60 V</text>
+<rect x="860" y="200" width="100" height="50" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="1.1"/>
+<text x="868" y="217" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#4A1B0C" text-anchor="start">Q3 (LS2)</text>
+<text x="868" y="233" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#993C1D" text-anchor="start">60 V</text>
+<polyline points="420,100 498,100" fill="none" stroke="#993C1D" stroke-width="2" marker-end="url(#a_pw)"/>
+<polyline points="550,130 550,198" fill="none" stroke="#993C1D" stroke-width="2"/>
+<circle cx="550" cy="165" r="3" fill="#993C1D"/>
+<text x="556" y="178" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#993C1D" text-anchor="start">SW1</text>
+<polyline points="910,130 910,198" fill="none" stroke="#993C1D" stroke-width="2"/>
+<circle cx="910" cy="165" r="3" fill="#993C1D"/>
+<text x="916" y="178" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#993C1D" text-anchor="start">SW2</text>
+<rect x="650" y="145" width="160" height="42" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="1.1"/>
+<text x="658" y="162" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#4A1B0C" text-anchor="start">L 15 µH</text>
+<text x="658" y="178" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#993C1D" text-anchor="start">합금 분말, I_sat(30%) ≥ 18 A</text>
+<polyline points="550,165 648,165" fill="none" stroke="#993C1D" stroke-width="2"/>
+<polyline points="810,165 910,165" fill="none" stroke="#993C1D" stroke-width="2"/>
+<rect x="650" y="290" width="160" height="40" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="1.1"/>
+<text x="658" y="307" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#4A1B0C" text-anchor="start">R_CS 10 mΩ</text>
+<text x="658" y="323" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#993C1D" text-anchor="start">CS–CSG, Kelvin</text>
+<polyline points="575,250 575,310 648,310" fill="none" stroke="#993C1D" stroke-width="1.8"/>
+<polyline points="885,250 885,310 812,310" fill="none" stroke="#993C1D" stroke-width="1.8"/>
+<polyline points="770,330 770,352" fill="none" stroke="#2C2C2A" stroke-width="1.4"/>
+<path d="M770 360 l8 -8 h36 v16 h-36 z" fill="#fff" stroke="#2C2C2A" stroke-width="1"/>
+<text x="782" y="364" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#2C2C2A" text-anchor="start">PGND</text>
+<polyline points="220,150 260,150 260,360 300,360" fill="none" stroke="#2C2C2A" stroke-width="1.4"/>
+<path d="M300 360 l8 -8 h36 v16 h-36 z" fill="#fff" stroke="#2C2C2A" stroke-width="1"/>
+<text x="312" y="364" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#2C2C2A" text-anchor="start">PGND</text>
+<rect x="1030" y="80" width="160" height="72" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="1.1"/>
+<text x="1038" y="97" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#4A1B0C" text-anchor="start">C_OUT</text>
+<text x="1038" y="113" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#993C1D" text-anchor="start">50 V 10 µF ×4</text>
+<text x="1038" y="127" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#993C1D" text-anchor="start">+ 100 µF 50 V polymer ×2</text>
+<polyline points="960,100 1028,100" fill="none" stroke="#993C1D" stroke-width="2" marker-end="url(#a_pw)"/>
+<rect x="1030" y="190" width="160" height="42" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="1.1"/>
+<text x="1038" y="207" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#4A1B0C" text-anchor="start">R_ISNS 8 mΩ</text>
+<text x="1038" y="223" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#993C1D" text-anchor="start">4단자, ISNS + INA240 공용</text>
+<polyline points="1110,152 1110,188" fill="none" stroke="#993C1D" stroke-width="2" marker-end="url(#a_pw)"/>
+<rect x="1320" y="80" width="250" height="90" rx="5" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="1328" y="97" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">TEC string (J2 잠금형 ≥ 6 A)</text>
+<text x="1328" y="113" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">potted HP-127 ×2 직렬</text>
+<text x="1328" y="127" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">전기 저항 약 4 Ω + Seebeck</text>
+<text x="1328" y="141" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">ripple ≤ 0.5 % (2차 LC 없음)</text>
+<polyline points="1190,211 1250,211 1250,125 1318,125" fill="none" stroke="#993C1D" stroke-width="2" marker-end="url(#a_pw)"/>
+<text x="1196" y="205" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#993C1D" text-anchor="start">ferrite + 1 µF</text>
+<rect x="1320" y="195" width="250" height="62" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="1328" y="212" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#501313" text-anchor="start">hot 블록 TCO 75 °C</text>
+<text x="1328" y="228" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">J1 TCO 루프 2핀 → 메인 LS UVLO</text>
+<text x="1328" y="242" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">(모듈 회로와 전기적으로 무관)</text>
+<polyline points="1445,257 1445,285 1580,285 1580,1040 120,1040 120,1032" fill="none" stroke="#A32D2D" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#a_flt)"/>
+<text x="1300" y="1034" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">TCO 루프 → J1</text>
+<rect x="470" y="390" width="520" height="210" rx="5" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.1"/>
+<text x="478" y="407" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="13" font-weight="500" fill="#412402" text-anchor="start">LM5175 (MODE = DCM + hiccup)</text>
+<text x="478" y="423" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#854F0B" text-anchor="start">HDRV1/LDRV1 → Q1/Q2, HDRV2/LDRV2 → Q4/Q3 (60 V FET, Q_g ≤ 20 nC)</text>
+<text x="478" y="437" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#854F0B" text-anchor="start">CS/CSG ← R_CS 10 mΩ: buck valley 5.3~9.8 A, boost peak 11.9~22 A</text>
+<text x="478" y="451" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#854F0B" text-anchor="start">ISNS± ← R_ISNS 8 mΩ: 평균 전류 제한 5.4 / 6.25 / 7.1 A</text>
+<text x="478" y="465" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#854F0B" text-anchor="start">FB ← 분압 + V_SET 전류 sink,  OVP(FB 기준) + 독립 OVP 별도</text>
+<text x="478" y="479" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#854F0B" text-anchor="start">BIAS ← 12 V,  VCC 1 µF,  EN/UVLO ← EN 조건부</text>
+<text x="478" y="493" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#854F0B" text-anchor="start">RT ≈ 175 kHz,  RT/SYNC ← SYNC 200 kHz (A/B 180°)</text>
+<text x="478" y="507" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#854F0B" text-anchor="start">SS 68 nF (10.9 ms),  SLOPE 220 pF,  MODE 49.9 kΩ</text>
+<text x="478" y="521" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#854F0B" text-anchor="start">COMP: R_c 549 Ω, C_c 330 nF, C_c2 2.7 nF (f_c ≈ 4 kHz)</text>
+<text x="478" y="535" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#854F0B" text-anchor="start">PGOOD → MOD_OK 논리 (핀 기능 datasheet 확인)</text>
+<polyline points="485,388 485,115 498,115" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)"/>
+<text x="420" y="300" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#444441" text-anchor="start">HDRV1</text>
+<polyline points="525,388 525,252" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)"/>
+<text x="490" y="280" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#444441" text-anchor="start">LDRV1</text>
+<polyline points="935,388 935,252" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)"/>
+<text x="940" y="280" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#444441" text-anchor="start">LDRV2</text>
+<polyline points="975,388 975,115 962,115" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)"/>
+<text x="980" y="300" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#444441" text-anchor="start">HDRV2</text>
+<polyline points="690,330 690,388" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<text x="640" y="350" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">CS/CSG</text>
+<polyline points="1110,232 1110,450 992,450" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<text x="1000" y="444" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">ISNS±</text>
+<polyline points="220,190 440,190 440,470 468,470" fill="none" stroke="#D35400" stroke-width="1.4" marker-end="url(#a_12v)"/>
+<text x="444" y="460" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#D35400" text-anchor="start">BIAS</text>
+<rect x="250" y="640" width="180" height="90" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="258" y="657" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#501313" text-anchor="start">EN 조건부</text>
+<text x="258" y="673" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">100 kΩ pull-down (모듈 쪽)</text>
+<text x="258" y="687" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">1 µs RC</text>
+<text x="258" y="701" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">OVP·OC·음전류 open-drain</text>
+<text x="258" y="715" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">  → EN pull-down</text>
+<polyline points="220,680 248,680" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<polyline points="340,640 340,520 468,520" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<text x="344" y="512" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">EN/UVLO</text>
+<rect x="600" y="640" width="420" height="100" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="608" y="657" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#26215C" text-anchor="start">FB · V_SET (기본값 = 최소 출력)</text>
+<text x="608" y="673" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">FB 분압 R_t 100 kΩ / R_b 66.5 kΩ → V_OUT,min 2.0 V</text>
+<text x="608" y="687" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">V_SET → 10:1 분압 → op-amp → NPN + R_e 1.24 kΩ → FB 전류 sink</text>
+<text x="608" y="701" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">V_OUT = 2.0 + (V_SET/10)/R_e × R_t  (2.0~28.3 V, 6.4 mV/LSB)</text>
+<text x="608" y="715" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">DAC 0 V·Hi-Z·op-amp 전원 상실 → 모두 2.0 V</text>
+<polyline points="220,760 700,760 700,742" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)"/>
+<polyline points="800,640 800,602" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)"/>
+<text x="806" y="626" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#444441" text-anchor="start">FB</text>
+<polyline points="220,800 455,800 455,560 468,560" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)"/>
+<text x="380" y="794" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#444441" text-anchor="start">SYNC</text>
+<rect x="1060" y="300" width="230" height="70" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="1068" y="317" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">INA240A1 (20 V/V)</text>
+<text x="1068" y="333" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">R_ISNS 양단, REF1→VS, REF2→GND</text>
+<text x="1068" y="347" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">I_SNS = 1.65 V + 0.16 V/A</text>
+<polyline points="1150,232 1150,298" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<rect x="1060" y="400" width="230" height="80" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="1068" y="417" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#501313" text-anchor="start">Comparator</text>
+<text x="1068" y="433" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">과전류 6.0 A (2.61 V)</text>
+<text x="1068" y="447" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">음전류 −0.2 A (1.618 V)</text>
+<text x="1068" y="461" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">임계 = VS 분압 (ratiometric)</text>
+<polyline points="1175,370 1175,398" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<rect x="1320" y="300" width="250" height="66" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="1328" y="317" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#501313" text-anchor="start">독립 OVP</text>
+<text x="1328" y="333" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">V_OUT 별도 분압 → comparator 30 V</text>
+<text x="1328" y="347" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">FB 경로 고장과 무관</text>
+<rect x="1320" y="400" width="250" height="98" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="1328" y="417" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#501313" text-anchor="start">MOD_OK 논리 (push-pull)</text>
+<text x="1328" y="433" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">PGOOD ∧ ¬OVP ∧ ¬OC ∧ ¬음전류</text>
+<text x="1328" y="447" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">∧ 모듈 NTC 정상</text>
+<text x="1328" y="461" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">high = 정상, 메인 쪽 pull-down</text>
+<text x="1328" y="475" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">→ 커넥터 빠짐 = fault</text>
+<polyline points="1445,366 1445,398" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<polyline points="1290,440 1318,440" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<rect x="1320" y="530" width="250" height="56" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="1328" y="547" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">V_OUT 모니터 분압</text>
+<text x="1328" y="563" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">→ V_OUT_MON (open 판정, Seebeck)</text>
+<rect x="1060" y="520" width="230" height="50" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="1.1"/>
+<text x="1068" y="537" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#4A1B0C" text-anchor="start">3.3 V LDO (입력 ≥ 60 V)</text>
+<text x="1068" y="553" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#993C1D" text-anchor="start">24 V → INA240·comparator·논리</text>
+<rect x="1060" y="590" width="230" height="46" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/>
+<text x="1068" y="607" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#042C53" text-anchor="start">모듈 NTC</text>
+<text x="1068" y="623" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#185FA5" text-anchor="start">FET·인덕터 근처</text>
+<polyline points="1060,440 1046,440 1046,620 400,620 400,638" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<text x="600" y="614" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">OVP·OC·음전류 → EN pull-down</text>
+<polyline points="1320,333 1300,333 1300,380 1046,380 1046,440" fill="none" stroke="#A32D2D" stroke-width="1.4"/>
+<polyline points="1060,335 1036,335 1036,900 222,900" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<text x="980" y="894" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">I_SNS</text>
+<polyline points="1320,558 1306,558 1306,920 222,920" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<text x="1220" y="914" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">V_OUT_MON</text>
+<polyline points="1570,450 1590,450 1590,940 222,940" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<text x="1500" y="934" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">MOD_OK</text>
+<polyline points="1060,613 1052,613 1052,960 222,960" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<text x="980" y="954" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">NTC</text>
+<line x1="600" y1="790" x2="628" y2="790" stroke="#C0392B" stroke-width="2"/>
+<text x="634" y="794" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">24 V 입력</text>
+<line x1="600" y1="806" x2="628" y2="806" stroke="#993C1D" stroke-width="2"/>
+<text x="634" y="810" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">전력 경로</text>
+<line x1="600" y1="822" x2="628" y2="822" stroke="#D35400" stroke-width="2"/>
+<text x="634" y="826" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">12 V BIAS</text>
+<line x1="600" y1="838" x2="628" y2="838" stroke="#444441" stroke-width="2"/>
+<text x="634" y="842" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">게이트·제어 신호</text>
+<line x1="800" y1="790" x2="828" y2="790" stroke="#0F6E56" stroke-width="2"/>
+<text x="834" y="794" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">측정 아날로그</text>
+<line x1="800" y1="806" x2="828" y2="806" stroke="#A32D2D" stroke-width="2"/>
+<text x="834" y="810" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">보호·EN·MOD_OK</text>
+<line x1="800" y1="822" x2="828" y2="822" stroke="#A32D2D" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="834" y="826" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">TCO 루프 (2차 경로)</text>
+<line x1="800" y1="838" x2="828" y2="838" stroke="#2C2C2A" stroke-width="2"/>
+<text x="834" y="842" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">GND</text>
+</svg>

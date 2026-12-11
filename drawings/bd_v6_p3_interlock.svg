@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1090" viewBox="0 0 1600 1090"><rect width="1600" height="1090" fill="#fff"/>
+<defs><marker id="a_24v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#C0392B"/></marker><marker id="a_12v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D35400"/></marker><marker id="a_5v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B7950B"/></marker><marker id="a_3v3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1E8449"/></marker><marker id="a_sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#444441"/></marker><marker id="a_i2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#185FA5"/></marker><marker id="a_spi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#6C3483"/></marker><marker id="a_flt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#A32D2D"/></marker><marker id="a_ana" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0F6E56"/></marker><marker id="a_gnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2C2C2A"/></marker><marker id="a_pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#993C1D"/></marker></defs>
+<text x="20" y="30" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="18" font-weight="500" fill="#2C2C2A" text-anchor="start">블록 다이어그램 v6 — 3/5 Interlock (MCU 독립 이산 logic) · fault 경로와 latch</text>
+<rect x="30" y="73" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="90" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">hot loop 유량 missing-pulse</text>
+<text x="38" y="106" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">74LVC1G123, τ = 1/f_trip (1.0 L/min)</text>
+<polyline points="410,92 690,92" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="520" cy="92" r="4" fill="#A32D2D"/>
+<circle cx="690" cy="92" r="4" fill="#A32D2D"/>
+<rect x="30" y="115" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="132" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">hot pump tach missing-pulse</text>
+<text x="38" y="148" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">같은 회로, 유량 OR tach 상실</text>
+<polyline points="410,134 690,134" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="520" cy="134" r="4" fill="#A32D2D"/>
+<circle cx="690" cy="134" r="4" fill="#A32D2D"/>
+<rect x="30" y="157" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="174" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">hot 블록 NTC A window</text>
+<text x="38" y="190" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">trip 70 °C, open(2.48 V)·short 판정</text>
+<polyline points="410,176 520,176" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="520" cy="176" r="4" fill="#A32D2D"/>
+<rect x="30" y="199" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="216" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">hot 블록 NTC B window</text>
+<text x="38" y="232" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">같은 회로</text>
+<polyline points="410,218 690,218" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="690" cy="218" r="4" fill="#A32D2D"/>
+<rect x="30" y="241" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="258" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">glycol NTC window</text>
+<text x="38" y="274" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">trip 2 °C, open·short 판정</text>
+<polyline points="410,260 690,260" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="520" cy="260" r="4" fill="#A32D2D"/>
+<circle cx="690" cy="260" r="4" fill="#A32D2D"/>
+<rect x="30" y="283" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="300" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">TCO A 상태</text>
+<text x="38" y="316" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">open = fault (2차 경로와 병행)</text>
+<polyline points="410,302 520,302" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="520" cy="302" r="4" fill="#A32D2D"/>
+<rect x="30" y="325" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="342" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">TCO B 상태</text>
+<polyline points="410,344 690,344" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="690" cy="344" r="4" fill="#A32D2D"/>
+<rect x="30" y="367" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="384" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">cold 블록 밸브 A</text>
+<text x="38" y="400" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">end-switch 닫힘 또는 지령 불일치</text>
+<polyline points="410,386 520,386" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="520" cy="386" r="4" fill="#A32D2D"/>
+<rect x="30" y="409" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="426" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">cold 블록 밸브 B</text>
+<polyline points="410,428 690,428" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="690" cy="428" r="4" fill="#A32D2D"/>
+<rect x="30" y="451" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="468" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">MOD_OK_A / PRESENT_A</text>
+<text x="38" y="484" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">PGOOD·OVP·OC·음전류·NTC·LS PGD</text>
+<polyline points="410,470 520,470" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="520" cy="470" r="4" fill="#A32D2D"/>
+<rect x="30" y="493" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="510" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">MOD_OK_B / PRESENT_B</text>
+<polyline points="410,512 690,512" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="690" cy="512" r="4" fill="#A32D2D"/>
+<rect x="30" y="535" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="552" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">window watchdog WDO</text>
+<text x="38" y="568" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">TPS3850급, 갱신 모드 timeout 연장</text>
+<polyline points="410,554 860,554" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="520" cy="554" r="4" fill="#A32D2D"/>
+<circle cx="690" cy="554" r="4" fill="#A32D2D"/>
+<circle cx="860" cy="554" r="4" fill="#A32D2D"/>
+<rect x="30" y="577" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="594" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">heater 조건</text>
+<text x="38" y="610" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">탱크 수위·양액 유량·heater NTC window</text>
+<polyline points="410,596 860,596" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="860" cy="596" r="4" fill="#A32D2D"/>
+<rect x="30" y="619" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="636" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">본딩 전류 &gt; ±1 mA</text>
+<text x="38" y="652" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">100 Ω shunt + 이득 10 + window</text>
+<polyline points="410,638 860,638" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="860" cy="638" r="4" fill="#A32D2D"/>
+<rect x="30" y="661" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="678" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">누수 ×2 · tray 넘침</text>
+<text x="38" y="694" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">전극 → comparator</text>
+<polyline points="410,680 1030,680" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="520" cy="680" r="4" fill="#A32D2D"/>
+<circle cx="690" cy="680" r="4" fill="#A32D2D"/>
+<circle cx="860" cy="680" r="4" fill="#A32D2D"/>
+<circle cx="1030" cy="680" r="4" fill="#A32D2D"/>
+<rect x="30" y="703" width="380" height="38" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="38" y="720" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">메인 LM5069 fault</text>
+<text x="38" y="736" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">PGD low (UV·OV·breaker)</text>
+<polyline points="410,722 1030,722" fill="none" stroke="#A32D2D" stroke-width="1.3"/>
+<circle cx="520" cy="722" r="4" fill="#A32D2D"/>
+<circle cx="690" cy="722" r="4" fill="#A32D2D"/>
+<circle cx="860" cy="722" r="4" fill="#A32D2D"/>
+<circle cx="1030" cy="722" r="4" fill="#A32D2D"/>
+<polyline points="520,60 520,770" fill="none" stroke="#A32D2D" stroke-width="3"/>
+<text x="520" y="54" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#A32D2D" text-anchor="middle">FAULT_A</text>
+<polyline points="690,60 690,770" fill="none" stroke="#A32D2D" stroke-width="3"/>
+<text x="690" y="54" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#A32D2D" text-anchor="middle">FAULT_B</text>
+<polyline points="860,60 860,770" fill="none" stroke="#A32D2D" stroke-width="3"/>
+<text x="860" y="54" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#A32D2D" text-anchor="middle">FAULT_HTR</text>
+<polyline points="1030,60 1030,770" fill="none" stroke="#A32D2D" stroke-width="3"/>
+<text x="1030" y="54" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#A32D2D" text-anchor="middle">FAULT_PUMP</text>
+<text x="1060" y="92" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#A32D2D" text-anchor="start">fault 라인: open-drain wired-AND</text>
+<text x="1060" y="108" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">pull-up 3.3 V_ILK + weak pull-down 1 MΩ</text>
+<text x="1060" y="122" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">low = fault, interlock 전원 상실 = 전부 low</text>
+<rect x="1120" y="520" width="440" height="64" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="1128" y="537" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#501313" text-anchor="start">Power-on reset supervisor (3.3 V_ILK)</text>
+<text x="1128" y="553" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">출력 → 모든 latch CLR_n (wired-AND) → 전원 투입 = trip</text>
+<rect x="1120" y="600" width="440" height="78" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="1128" y="617" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#501313" text-anchor="start">RESET 자격 판정</text>
+<text x="1128" y="633" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">RC ≥ 1 ms + Schmitt → 모든 latch CLK</text>
+<text x="1128" y="647" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">입력: STM32 RESET_REQ (≥ 5 ms 유지) 또는 수동 버튼</text>
+<text x="1128" y="661" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">fault가 남아 있으면 CLR이 우선 → reset 무시</text>
+<polyline points="1120,552 1090,552 1090,760 460,760 460,800" fill="none" stroke="#A32D2D" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#a_flt)"/>
+<text x="1094" y="700" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">CLR_n (POR)</text>
+<polyline points="1120,640 1100,640 1100,778 480,778 480,800" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)"/>
+<text x="1104" y="735" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#444441" text-anchor="start">CLK (RESET_Q)</text>
+<polyline points="630,760 630,800" fill="none" stroke="#A32D2D" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#a_flt)"/>
+<polyline points="650,778 650,800" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)"/>
+<circle cx="630" cy="760" r="3" fill="#A32D2D"/>
+<circle cx="650" cy="778" r="3" fill="#444441"/>
+<polyline points="800,760 800,800" fill="none" stroke="#A32D2D" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#a_flt)"/>
+<polyline points="820,778 820,800" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)"/>
+<circle cx="800" cy="760" r="3" fill="#A32D2D"/>
+<circle cx="820" cy="778" r="3" fill="#444441"/>
+<polyline points="970,760 970,800" fill="none" stroke="#A32D2D" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#a_flt)"/>
+<polyline points="990,778 990,800" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)"/>
+<circle cx="970" cy="760" r="3" fill="#A32D2D"/>
+<circle cx="990" cy="778" r="3" fill="#444441"/>
+<rect x="450" y="800" width="140" height="70" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="458" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">D-FF (74LVC1G74급)</text>
+<text x="458" y="833" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">D = 1, PRE_n = 3.3 V</text>
+<text x="458" y="847" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">CLR_n = FAULT_A</text>
+<polyline points="520,770 520,798" fill="none" stroke="#A32D2D" stroke-width="2.5" marker-end="url(#a_flt)"/>
+<rect x="450" y="888" width="140" height="34" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="458" y="905" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#501313" text-anchor="start">AND (74LVC1G08)</text>
+<text x="458" y="921" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">Q ∧ FAULT_A</text>
+<polyline points="520,870 520,886" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<circle cx="520" cy="788" r="3" fill="#A32D2D"/>
+<polyline points="520,788 604,788 604,905 592,905" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<rect x="450" y="940" width="140" height="78" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="458" y="957" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">EN_A</text>
+<text x="458" y="973" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">→ 모듈 A LM5175 EN</text>
+<text x="458" y="987" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">  (모듈 쪽 100 kΩ pull-down)</text>
+<text x="458" y="1001" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">→ 반전 open-drain:</text>
+<text x="458" y="1015" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">  LS A UVLO pull-down</text>
+<polyline points="520,922 520,938" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<rect x="620" y="800" width="140" height="70" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="628" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">D-FF (74LVC1G74급)</text>
+<text x="628" y="833" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">D = 1, PRE_n = 3.3 V</text>
+<text x="628" y="847" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">CLR_n = FAULT_B</text>
+<polyline points="690,770 690,798" fill="none" stroke="#A32D2D" stroke-width="2.5" marker-end="url(#a_flt)"/>
+<rect x="620" y="888" width="140" height="34" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="628" y="905" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#501313" text-anchor="start">AND (74LVC1G08)</text>
+<text x="628" y="921" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">Q ∧ FAULT_B</text>
+<polyline points="690,870 690,886" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<circle cx="690" cy="788" r="3" fill="#A32D2D"/>
+<polyline points="690,788 774,788 774,905 762,905" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<rect x="620" y="940" width="140" height="64" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="628" y="957" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">EN_B</text>
+<text x="628" y="973" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">→ 모듈 B LM5175 EN</text>
+<text x="628" y="987" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">→ 반전 open-drain:</text>
+<text x="628" y="1001" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">  LS B UVLO pull-down</text>
+<polyline points="690,922 690,938" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<rect x="790" y="800" width="140" height="70" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="798" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">D-FF (74LVC1G74급)</text>
+<text x="798" y="833" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">D = 1, PRE_n = 3.3 V</text>
+<text x="798" y="847" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">CLR_n = FAULT_HTR</text>
+<polyline points="860,770 860,798" fill="none" stroke="#A32D2D" stroke-width="2.5" marker-end="url(#a_flt)"/>
+<rect x="790" y="888" width="140" height="34" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="798" y="905" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#501313" text-anchor="start">AND (74LVC1G08)</text>
+<text x="798" y="921" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">Q ∧ FAULT_HTR</text>
+<polyline points="860,870 860,886" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<circle cx="860" cy="788" r="3" fill="#A32D2D"/>
+<polyline points="860,788 944,788 944,905 932,905" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<rect x="790" y="940" width="140" height="64" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="798" y="957" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">HEATER_EN</text>
+<text x="798" y="973" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">→ relay coil driver</text>
+<text x="798" y="987" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">→ FET gate AND</text>
+<text x="798" y="1001" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">  (MCU 지령과 AND)</text>
+<polyline points="860,922 860,938" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<rect x="960" y="800" width="140" height="70" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="968" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#501313" text-anchor="start">D-FF (74LVC1G74급)</text>
+<text x="968" y="833" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">D = 1, PRE_n = 3.3 V</text>
+<text x="968" y="847" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">CLR_n = FAULT_PUMP</text>
+<polyline points="1030,770 1030,798" fill="none" stroke="#A32D2D" stroke-width="2.5" marker-end="url(#a_flt)"/>
+<rect x="960" y="888" width="140" height="34" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="968" y="905" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#501313" text-anchor="start">AND (74LVC1G08)</text>
+<text x="968" y="921" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">Q ∧ FAULT_PUMP</text>
+<polyline points="1030,870 1030,886" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<circle cx="1030" cy="788" r="3" fill="#A32D2D"/>
+<polyline points="1030,788 1114,788 1114,905 1102,905" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<rect x="960" y="940" width="140" height="50" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="968" y="957" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">PUMP_OK</text>
+<text x="968" y="973" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">→ pump PWM driver</text>
+<text x="968" y="987" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#5F5E5A" text-anchor="start">  enable (3대)</text>
+<polyline points="1030,922 1030,938" fill="none" stroke="#A32D2D" stroke-width="1.4" marker-end="url(#a_flt)"/>
+<rect x="1120" y="160" width="440" height="330" rx="8" fill="none" stroke="#A32D2D" stroke-width="1.2"/>
+<text x="1130" y="176" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#501313" text-anchor="start">2차 차단 경로 (수동 소자, MCU·logic·전원 독립)</text>
+<rect x="1140" y="190" width="180" height="60" rx="5" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="1148" y="207" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">hot 블록 TCO A</text>
+<text x="1148" y="223" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">bimetal NC 75 °C ±3 °C</text>
+<rect x="1140" y="280" width="180" height="60" rx="5" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="1148" y="297" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">hot 블록 TCO B</text>
+<text x="1148" y="313" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">bimetal NC 75 °C ±3 °C</text>
+<rect x="1360" y="190" width="180" height="60" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="1.1"/>
+<text x="1368" y="207" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#4A1B0C" text-anchor="start">LS A: LM5069-1</text>
+<text x="1368" y="223" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#993C1D" text-anchor="start">UVLO 분압 상단에 TCO 직렬</text>
+<rect x="1360" y="280" width="180" height="60" rx="5" fill="#FAECE7" stroke="#993C1D" stroke-width="1.1"/>
+<text x="1368" y="297" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#4A1B0C" text-anchor="start">LS B: LM5069-1</text>
+<text x="1368" y="313" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#993C1D" text-anchor="start">UVLO 분압 상단에 TCO 직렬</text>
+<polyline points="1320,220 1358,220" fill="none" stroke="#A32D2D" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#a_flt)"/>
+<polyline points="1320,310 1358,310" fill="none" stroke="#A32D2D" stroke-width="1.4" stroke-dasharray="5 3" marker-end="url(#a_flt)"/>
+<text x="1140" y="372" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#A32D2D" text-anchor="start">TCO 개방 → UVLO = 0 → gate off → 모듈 무전원</text>
+<text x="1140" y="390" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">TCO 재접촉 시: TCO 상태가 latch에 들어가 EN·UVLO</text>
+<text x="1140" y="404" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">  pull-down 유지 → 자동 재기동 없음</text>
+<text x="1140" y="424" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">trip 순서: 전기 70 °C → TCO 75 °C → 모듈 최대 80 °C</text>
+<text x="1140" y="444" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">interlock 전원 상실 시: EN은 차단, LS UVLO pull-down은</text>
+<text x="1140" y="458" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#A32D2D" text-anchor="start">  해제(모듈 입력 통전, driver 정지 → 위험 없음)</text>
+<line x1="1120" y1="1010" x2="1148" y2="1010" stroke="#A32D2D" stroke-width="2"/>
+<text x="1154" y="1014" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">fault 라인·EN</text>
+<line x1="1120" y1="1026" x2="1148" y2="1026" stroke="#A32D2D" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="1154" y="1030" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">CLR_n (POR)</text>
+<line x1="1120" y1="1042" x2="1148" y2="1042" stroke="#444441" stroke-width="2"/>
+<text x="1154" y="1046" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">CLK (reset)</text>
+</svg>

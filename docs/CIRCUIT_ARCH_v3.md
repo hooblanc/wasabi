@@ -1,4 +1,6 @@
-# 회로 아키텍처 v3.4 (CIRCUIT_ARCH_v3) — 2026-12-11
+# 회로 아키텍처 v3.5 (CIRCUIT_ARCH_v3) — 2026-12-11
+
+v3.5: 센서 AFE·접지 상세(CIRCUIT_DETAIL_03) — EC 영역 절연 전원을 ISO1640 + 1 W DC-DC로, pH/ORP/DO는 ADM3260, 제어 수온은 MAX31865 + PT1000, 센서 I²C는 TCA9548A mux, 접지 GND 6분할 + star. 블록 다이어그램 v6(5장, 신호선·전원 흐름 포함)
 
 v3.4: REVIEW_015 반영 — 모듈 load switch 5 mΩ, BIAS용 12 V를 TEC 모듈 커넥터에 추가, EZO 링크 표기 I²C로 통일
 
@@ -9,7 +11,7 @@ v3.2: TEC driver **LM5176 → LM5175**(DCM/diode emulation 선택 가능, CIRCUI
 v3.1: REVIEW_013(K-1~K-6) 반영 — TEC 모듈 커넥터 정의·모듈별 load switch, 화학 센서 4영역 절연, TCO를 load switch gate에 직렬·latch 입력, 단일 보드 규칙(예비 보드·귀환 경로·creepage·interlock 전원), I/O 예산표, 카메라 24 V 급전
 
 기준: DESIGN_BASELINE v2.0 (REVIEW_011 보완 포함). REVIEW_012(J-1~J-7) 반영.
-**v3 변경 (사용자 결정)**: 보드 구성을 **메인 보드 1장 + TEC driver 모듈 2개(string당 1개, 호환·예비 1개) + 카메라**로 변경. 화학 센서 1차 = Atlas EZO + 절연(메인 보드의 절연 구역). 블록 다이어그램: `wasabi_block_diagram_v5.svg`
+**v3 변경 (사용자 결정)**: 보드 구성을 **메인 보드 1장 + TEC driver 모듈 2개(string당 1개, 호환·예비 1개) + 카메라**로 변경. 화학 센서 1차 = Atlas EZO + 절연(메인 보드의 절연 구역). 블록 다이어그램: `drawings/wasabi_block_diagram_v6.pdf` (bd_v6_p1~p5)
 목적: 회로 상세 설계 전에 **보드 분할, power tree, 보호 체계, 센서·접지 전략**을 고정. IC 이름은 후보이며 datasheet 확인 후 확정한다(특히 LM5175 DCM 모드 지원 여부, J-2).
 
 v1 대비 변경: TEC 2차 차단 경로(bimetal) + fail-safe 극성 + 유량 기반 interlock + OVP + latch 정책(J-1), LM5175 역전류·FB 주입 극성·필터·open 판정(J-2), 분기 밸브 modulating 형(J-3), heater high-side 차단·본딩 전류 trip·TEC 누설 대책(J-4), STM32 백업 PI·RTC supercap·bootloader 경로(J-5), AFE 위치·RS-485 링크(J-6), 3.3 V 분리·가지별 fuse·EMI·interleave(J-7).

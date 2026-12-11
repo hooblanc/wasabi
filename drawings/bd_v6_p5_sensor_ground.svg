@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080"><rect width="1600" height="1080" fill="#fff"/>
+<defs><marker id="a_24v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#C0392B"/></marker><marker id="a_12v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D35400"/></marker><marker id="a_5v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B7950B"/></marker><marker id="a_3v3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1E8449"/></marker><marker id="a_sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#444441"/></marker><marker id="a_i2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#185FA5"/></marker><marker id="a_spi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#6C3483"/></marker><marker id="a_flt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#A32D2D"/></marker><marker id="a_ana" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0F6E56"/></marker><marker id="a_gnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2C2C2A"/></marker><marker id="a_pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#993C1D"/></marker></defs>
+<text x="20" y="30" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="18" font-weight="500" fill="#2C2C2A" text-anchor="start">블록 다이어그램 v6 — 5/5 센서 인터페이스 · 화학 센서 절연 · 양액 접지</text>
+<rect x="40" y="70" width="200" height="130" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="48" y="87" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="13" font-weight="500" fill="#26215C" text-anchor="start">ESP32</text>
+<text x="48" y="103" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">I²C-0: 센서 (mux 경유)</text>
+<text x="48" y="117" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">I²C-1: 화학 (절연 경유)</text>
+<text x="48" y="131" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">GPIO: HX711 (2선)</text>
+<text x="48" y="145" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">UART ↔ STM32</text>
+<text x="48" y="159" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">  (수온 → EZO 온도 보상)</text>
+<rect x="300" y="70" width="190" height="96" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/>
+<text x="308" y="87" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#042C53" text-anchor="start">TCA9548A</text>
+<text x="308" y="103" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">I²C mux, 채널별 케이블 분리</text>
+<text x="308" y="117" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">SHT45 동일 주소(0x44) 분리</text>
+<polyline points="240,100 298,100" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#a_i2c)"/>
+<text x="248" y="94" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">I²C-0</text>
+<rect x="560" y="60" width="330" height="110" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/>
+<text x="568" y="77" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#042C53" text-anchor="start">챔버 센서 보드 (ch0)</text>
+<text x="568" y="93" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">SHT45 0x44 (PTFE 막 캡), SCD41 0x62</text>
+<text x="568" y="107" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">잎 IR MLX90614 0x5A, 분광 AS7341 0x39</text>
+<text x="568" y="121" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">로컬 3.3 V LDO + 47 µF (SCD41 피크)</text>
+<text x="568" y="135" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">conformal coating (감지부 제외), 밀봉 커넥터</text>
+<polyline points="490,95 558,95" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#a_i2c)"/>
+<text x="512" y="89" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">ch0</text>
+<rect x="560" y="190" width="130" height="48" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/>
+<text x="568" y="207" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#042C53" text-anchor="start">PCA9615</text>
+<text x="568" y="223" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">diff I²C (ch1)</text>
+<rect x="740" y="190" width="130" height="48" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/>
+<text x="748" y="207" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#042C53" text-anchor="start">PCA9615</text>
+<text x="748" y="223" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">외기 쪽</text>
+<rect x="910" y="190" width="170" height="48" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/>
+<text x="918" y="207" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#042C53" text-anchor="start">외기 SHT45 0x44</text>
+<text x="918" y="223" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">앞쪽 아래, 차폐 cap</text>
+<polyline points="490,130 520,130 520,214 558,214" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#a_i2c)"/>
+<text x="524" y="180" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">ch1</text>
+<polyline points="690,214 738,214" fill="none" stroke="#185FA5" stroke-width="2.2" marker-end="url(#a_i2c)"/>
+<text x="698" y="208" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">diff</text>
+<polyline points="870,214 908,214" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#a_i2c)"/>
+<rect x="560" y="258" width="200" height="44" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/>
+<text x="568" y="275" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#042C53" text-anchor="start">bay SHT45 0x44 (ch2)</text>
+<polyline points="490,150 510,150 510,280 558,280" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#a_i2c)"/>
+<text x="470" y="272" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">ch2</text>
+<rect x="300" y="320" width="190" height="56" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/>
+<text x="308" y="337" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#042C53" text-anchor="start">HX711 (탱크 아래 소형 보드)</text>
+<text x="308" y="353" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">24-bit 브리지 ADC</text>
+<rect x="560" y="320" width="200" height="56" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/>
+<text x="568" y="337" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#042C53" text-anchor="start">로드셀 ×4</text>
+<text x="568" y="353" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">탱크 받침, 물 보충량·증발량</text>
+<polyline points="558,348 492,348" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<text x="506" y="342" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">브리지</text>
+<polyline points="298,348 140,348 140,202" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)"/>
+<text x="150" y="342" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#444441" text-anchor="start">DOUT/SCK</text>
+<rect x="1300" y="70" width="270" height="120" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
+<text x="1308" y="87" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="13" font-weight="500" fill="#26215C" text-anchor="start">STM32G474</text>
+<text x="1308" y="103" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">SPI ← MAX31865 (제어 수온)</text>
+<text x="1308" y="117" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">ADC ← NTC ×7 (VREFBUF 2.5 V)</text>
+<text x="1308" y="131" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">ADC ← 본딩 전류 모니터</text>
+<text x="1308" y="145" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">수온 → ESP32 → EZO 보상</text>
+<rect x="1300" y="220" width="270" height="70" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/>
+<text x="1308" y="237" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#042C53" text-anchor="start">MAX31865</text>
+<text x="1308" y="253" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">PT1000 3선식, R_ref 4.02 kΩ 0.1%</text>
+<text x="1308" y="267" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">15-bit (0.031 °C), open·short fault</text>
+<polyline points="1435,220 1435,192" fill="none" stroke="#6C3483" stroke-width="1.4" marker-end="url(#a_spi)"/>
+<text x="1442" y="210" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#6C3483" text-anchor="start">SPI</text>
+<rect x="1300" y="310" width="270" height="66" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/>
+<text x="1308" y="327" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#042C53" text-anchor="start">NTC ×7 → 10 kΩ 분압</text>
+<text x="1308" y="343" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">glycol 공급·복귀, hot loop, heater,</text>
+<text x="1308" y="357" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">화분, LED·cap, 모듈 A·B (커넥터)</text>
+<polyline points="1580,343 1590,343 1590,130 1572,130" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<polyline points="1240,130 1298,130" fill="none" stroke="#444441" stroke-width="1.4" marker-end="url(#a_sig)" marker-start="url(#a_sig)"/>
+<text x="1250" y="124" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#444441" text-anchor="start">UART</text>
+<text x="1100" y="135" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#444441" text-anchor="start">← ESP32</text>
+<rect x="280" y="420" width="990" height="300" rx="8" fill="none" stroke="#0F6E56" stroke-width="1.2" stroke-dasharray="8 5"/>
+<text x="290" y="436" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">화학 센서 4영역 개별 절연 (영역 GND 서로·시스템 GND와 연결 없음, slot + creepage ≥ 2.5 mm)</text>
+<polyline points="240,180 262,180 262,452 1220,452" fill="none" stroke="#185FA5" stroke-width="2"/>
+<text x="1000" y="446" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#185FA5" text-anchor="start">I²C-1 (비절연측 공유)</text>
+<polyline points="405,452 405,478" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#a_i2c)"/>
+<rect x="300" y="480" width="220" height="120" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="308" y="497" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">DO 영역</text>
+<text x="308" y="513" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">절연: ADM3260</text>
+<text x="308" y="527" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">  (I²C + 절연 전원)</text>
+<text x="308" y="541" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">EZO-DO 0x61</text>
+<text x="308" y="555" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">입력 보호: pH·ORP는 일반 TVS 금지</text>
+<text x="308" y="569" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">  (GΩ 입력), EC·DO는 저용량 TVS</text>
+<text x="308" y="583" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">차폐 → 영역 GND 한 점</text>
+<polyline points="410,600 410,650" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<text x="416" y="630" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">galvanic DO</text>
+<polyline points="645,452 645,478" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#a_i2c)"/>
+<rect x="540" y="480" width="220" height="120" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="548" y="497" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">pH 영역</text>
+<text x="548" y="513" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">절연: ADM3260</text>
+<text x="548" y="527" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">  (I²C + 절연 전원)</text>
+<text x="548" y="541" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">EZO-pH 0x63</text>
+<text x="548" y="555" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">입력 보호: pH·ORP는 일반 TVS 금지</text>
+<text x="548" y="569" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">  (GΩ 입력), EC·DO는 저용량 TVS</text>
+<text x="548" y="583" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">차폐 → 영역 GND 한 점</text>
+<polyline points="650,600 650,650" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<text x="656" y="630" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">pH, BNC 차폐</text>
+<polyline points="885,452 885,478" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#a_i2c)"/>
+<rect x="780" y="480" width="220" height="120" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="788" y="497" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">ORP 영역</text>
+<text x="788" y="513" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">절연: ADM3260</text>
+<text x="788" y="527" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">  (I²C + 절연 전원)</text>
+<text x="788" y="541" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">EZO-ORP 0x62</text>
+<text x="788" y="555" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">입력 보호: pH·ORP는 일반 TVS 금지</text>
+<text x="788" y="569" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">  (GΩ 입력), EC·DO는 저용량 TVS</text>
+<text x="788" y="583" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">차폐 → 영역 GND 한 점</text>
+<polyline points="890,600 890,650" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<text x="896" y="630" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">ORP, BNC 차폐</text>
+<polyline points="1125,452 1125,478" fill="none" stroke="#185FA5" stroke-width="1.4" marker-end="url(#a_i2c)"/>
+<rect x="1020" y="480" width="220" height="120" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="1028" y="497" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">EC 영역</text>
+<text x="1028" y="513" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">절연: ISO1640 + 1 W DC-DC</text>
+<text x="1028" y="527" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">  (I²C + 절연 전원)</text>
+<text x="1028" y="541" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">EZO-EC 0x64</text>
+<text x="1028" y="555" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">입력 보호: pH·ORP는 일반 TVS 금지</text>
+<text x="1028" y="569" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">  (GΩ 입력), EC·DO는 저용량 TVS</text>
+<text x="1028" y="583" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">차폐 → 영역 GND 한 점</text>
+<polyline points="1130,600 1130,650" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<text x="1136" y="630" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">K 1.0</text>
+<rect x="300" y="652" width="1150" height="58" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="308" y="669" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">Flow cell (양액 흐름 →)   탐침 간격 ≥ 3 cm, EC를 하류 끝에 (교류 여기 전계 격리), 앞뒤 차단 밸브로 교정·교체</text>
+<rect x="355" y="678" width="110" height="26" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="363" y="695" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#04342C" text-anchor="start">DO 탐침</text>
+<rect x="595" y="678" width="110" height="26" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="603" y="695" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#04342C" text-anchor="start">pH 탐침</text>
+<rect x="835" y="678" width="110" height="26" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="843" y="695" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#04342C" text-anchor="start">ORP 탐침</text>
+<rect x="1075" y="678" width="110" height="26" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="1083" y="695" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#04342C" text-anchor="start">EC 탐침</text>
+<rect x="1290" y="678" width="140" height="26" rx="5" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.1"/>
+<text x="1298" y="695" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="500" fill="#042C53" text-anchor="start">PT1000 (수온)</text>
+<polyline points="1360,678 1360,600 1580,600 1580,255 1572,255" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<text x="1520" y="594" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">3선</text>
+<rect x="30" y="740" width="1540" height="320" rx="8" fill="none" stroke="#5F5E5A" stroke-width="1.2"/>
+<text x="40" y="756" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">접지 구조 (SELV, PE 없음 — 시스템 GND = 어댑터 0 V, STAR = 메인 보드 입력단 bulk GND 패드 1점)</text>
+<circle cx="860" cy="960" r="11" fill="#2C2C2A"/>
+<text x="876" y="935" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="11" font-weight="500" fill="#2C2C2A" text-anchor="start">STAR</text>
+<rect x="590" y="880" width="210" height="50" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="598" y="897" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">PGND</text>
+<text x="598" y="913" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">입력단, TEC 모듈 귀환,</text>
+<text x="598" y="927" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">heater·LED·pump driver</text>
+<polyline points="800,900 860,900 860,950" fill="none" stroke="#2C2C2A" stroke-width="2"/>
+<rect x="590" y="970" width="210" height="36" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="598" y="987" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">DGND</text>
+<text x="598" y="1003" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">MCU, logic, buck 출력</text>
+<polyline points="800,990 860,990 860,971" fill="none" stroke="#2C2C2A" stroke-width="2"/>
+<rect x="960" y="880" width="210" height="50" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="968" y="897" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">AGND</text>
+<text x="968" y="913" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">MAX31865, NTC, VREFBUF,</text>
+<text x="968" y="927" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">본딩 증폭기 (3.3 V-A)</text>
+<polyline points="960,900 860,900 860,950" fill="none" stroke="#2C2C2A" stroke-width="2"/>
+<rect x="960" y="970" width="210" height="36" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="968" y="987" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">ILK_GND</text>
+<text x="968" y="1003" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">interlock LDO·comparator·latch</text>
+<polyline points="960,990 860,990 860,971" fill="none" stroke="#2C2C2A" stroke-width="2"/>
+<rect x="760" y="770" width="200" height="70" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.1"/>
+<text x="768" y="787" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">CHASSIS</text>
+<text x="768" y="803" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">프레임, radiator, hot·glycol</text>
+<text x="768" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">loop 금속, 외피 금속</text>
+<polyline points="860,840 860,878" fill="none" stroke="#2C2C2A" stroke-width="2"/>
+<rect x="50" y="770" width="230" height="120" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="58" y="787" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">양액 (도체)</text>
+<text x="58" y="803" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">316SS 침지 코일 (← glycol loop)</text>
+<text x="58" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">heater 피복, pump(절연)</text>
+<text x="58" y="831" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">화학 탐침 4 (절연 영역)</text>
+<text x="58" y="845" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">수온 RTD 피복, 수위·누수 전극</text>
+<rect x="310" y="770" width="230" height="76" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
+<text x="318" y="787" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">본딩 단자 → 100 Ω shunt</text>
+<text x="318" y="803" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">코일 316SS 피팅에 전용선 (AWG 22↑)</text>
+<text x="318" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">shunt 양단 역병렬 diode ≥ 1 A</text>
+<text x="318" y="831" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">(heater 피복 파손 시 clamp)</text>
+<polyline points="280,805 308,805" fill="none" stroke="#2C2C2A" stroke-width="2" marker-end="url(#a_gnd)"/>
+<polyline points="425,846 425,1040 1065,1040 1065,930" fill="none" stroke="#2C2C2A" stroke-width="2" marker-end="url(#a_gnd)"/>
+<text x="440" y="1034" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">shunt → AGND</text>
+<rect x="310" y="880" width="230" height="86" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="318" y="897" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#501313" text-anchor="start">본딩 전류 감시</text>
+<text x="318" y="913" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">차동 증폭 ×10, 기준 1.65 V</text>
+<text x="318" y="927" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">±1 mA = 0.65~2.65 V, RC 약 10 ms</text>
+<text x="318" y="941" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">window ±1 mA → HEATER_EN 차단</text>
+<text x="318" y="955" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">→ STM32 ADC (추세, 절연 열화 경보)</text>
+<polyline points="500,846 500,878" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
+<rect x="1240" y="780" width="310" height="150" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1" stroke-dasharray="6 4"/>
+<text x="1248" y="797" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">절연 영역 GND (연결 없음)</text>
+<text x="1248" y="813" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">ISO_DO, ISO_pH, ISO_ORP, ISO_EC</text>
+<text x="1248" y="827" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">각 영역 탐침 기준 전극이 영역 기준</text>
+<text x="1248" y="841" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">탐침 차폐: 영역 GND에 AFE 쪽 한 점</text>
+<text x="1248" y="855" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">같은 양액 속 기준 전극끼리</text>
+<text x="1248" y="869" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">  공통 기준이 되면 판독 왜곡 → 금지</text>
+<line x1="1180" y1="860" x2="1238" y2="860" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="1186" y="852" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#A32D2D" text-anchor="start">✕</text>
+<line x1="1240" y1="960" x2="1268" y2="960" stroke="#185FA5" stroke-width="2"/>
+<text x="1274" y="964" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">I²C</text>
+<line x1="1240" y1="976" x2="1268" y2="976" stroke="#6C3483" stroke-width="2"/>
+<text x="1274" y="980" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">SPI</text>
+<line x1="1240" y1="992" x2="1268" y2="992" stroke="#0F6E56" stroke-width="2"/>
+<text x="1274" y="996" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">아날로그·탐침</text>
+<line x1="1240" y1="1008" x2="1268" y2="1008" stroke="#2C2C2A" stroke-width="2"/>
+<text x="1274" y="1012" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">GND·본딩</text>
+</svg>
