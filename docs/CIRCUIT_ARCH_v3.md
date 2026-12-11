@@ -1,4 +1,6 @@
-# 회로 아키텍처 v3.5 (CIRCUIT_ARCH_v3) — 2026-12-11
+# 회로 아키텍처 v3.6 (CIRCUIT_ARCH_v3) — 2026-12-11
+
+v3.6: REVIEW_016 — 절연 소자 1차측 5 V, 침지 코일 절연 이음·양액 본딩 2선 + self-test, glycol loop 누설 감시 채널
 
 v3.5: 센서 AFE·접지 상세(CIRCUIT_DETAIL_03) — EC 영역 절연 전원을 ISO1640 + 1 W DC-DC로, pH/ORP/DO는 ADM3260, 제어 수온은 MAX31865 + PT1000, 센서 I²C는 TCA9548A mux, 접지 GND 6분할 + star. 블록 다이어그램 v6(5장, 신호선·전원 흐름 포함)
 
@@ -66,11 +68,11 @@ v1 대비 변경: TEC 2차 차단 경로(bimetal) + fail-safe 극성 + 유량 �
 | 24 V 차단 밸브 ×2 | H-bridge + end-switch | 전동 볼밸브(on/off) | 0 W | 동작 중 각 2~5 W | 순차 구동, 월 1회 시험 |
 | 24 V 분기 밸브 ×2 | **0~10 V(또는 2~10 V) modulating actuator + 위치 feedback** | glycol 분기(공기 coil, 침지 코일) | 2~6 W(유지) | 동작 중 각 5 W | 대안: floating 3-point + potentiometer |
 | 12 V buck | 24 → 12 V, 2 A | radiator fan 3, air pump, 순환·배기 fan, damper | 8 W | 12 W | |
-| 5 V buck | 24 → 5 V, 2 A | 김서림 heater, 3.3 V 레일 입력 | 2 W | 4 W | 카메라는 24 V로 급전(cap에서 buck) |
+| 5 V buck | 24 → 5 V, 2 A | 김서림 heater, 3.3 V 레일 입력, **절연 소자 1차측 ×4** | 3.5 W | 6 W | 카메라는 24 V로 급전(cap에서 buck) |
 | 카메라 | 24 V → cap 현지 5 V buck | Pi Zero 2 W + 카메라 | 2.5 W | 4 W | |
 | 3.3 V digital | 5 V → 3.3 V buck, **1 A** | ESP32(피크 약 500 mA), STM32G4, logic | 1 W | 2 W | |
 | 3.3 V analog | 별도 LDO | RTD AFE, comparator 기준 전압 | 0.1 W | 0.2 W | digital과 분리 |
-| 절연 3.3 V ×4 | 소형 절연 DC-DC | EC / pH / ORP / DO | 각 0.3 W | 각 0.5 W | |
+| 절연 ×4 | **1차측 5 V**: ADM3260 ×3 (pH/ORP/DO), ISO1640 + 1 W DC-DC (EC) | EC / pH / ORP / DO | 1차측 합 약 1~1.5 W | 약 2 W | 효율 낮음, 5 V 예산에 포함 |
 | interlock 전용 | 3.3 V LDO + fuse | interlock logic | 0.1 W | 0.2 W | 상실 시 차단 쪽 |
 
 - MISC 합계는 분기 밸브 유지 전력(2~6 W)만큼 늘어남 → 기준 문서의 기타 28 W를 **약 32 W**로 재산정 필요(40 °C fallback 약 170 W, 200 W 상한 이내)

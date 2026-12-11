@@ -2,7 +2,7 @@ import importlib.util, os
 _s = importlib.util.spec_from_file_location("bd_lib", os.path.join(os.path.dirname(os.path.abspath(__file__)), "bd_lib.py"))
 bd = importlib.util.module_from_spec(_s); _s.loader.exec_module(bd)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "drawings")
-p = bd.Page(1600, 1090, "블록 다이어그램 v6 — 3/5 Interlock (MCU 독립 이산 logic) · fault 경로와 latch")
+p = bd.Page(1600, 1090, "블록 다이어그램 v6.1 — 3/5 Interlock (MCU 독립 이산 logic) · fault 경로와 latch")
 
 rails = {'A': 520, 'B': 690, 'H': 860, 'P': 1030}
 rname = {'A': 'FAULT_A', 'B': 'FAULT_B', 'H': 'FAULT_HTR', 'P': 'FAULT_PUMP'}
@@ -19,7 +19,7 @@ det = [("hot loop 유량 missing-pulse", "74LVC1G123, τ = 1/f_trip (1.0 L/min)"
        ("MOD_OK_B / PRESENT_B", "", 'B'),
        ("window watchdog WDO", "TPS3850급, 갱신 모드 timeout 연장", 'ABH'),
        ("heater 조건", "탱크 수위·양액 유량·heater NTC window", 'H'),
-       ("본딩 전류 > ±1 mA", "100 Ω shunt + 이득 10 + window", 'H'),
+       ("양액 본딩 > ±1 mA / 연속성 / self-test", "2선 Kelvin, shunt → CHASSIS, 1일 1회 시험", 'H'),
        ("누수 ×2 · tray 넘침", "전극 → comparator", 'ABHP'),
        ("메인 LM5069 fault", "PGD low (UV·OV·breaker)", 'ABHP')]
 y0, dy = 92, 42

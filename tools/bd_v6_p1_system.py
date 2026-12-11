@@ -2,7 +2,7 @@ import importlib.util, os
 _s = importlib.util.spec_from_file_location("bd_lib", os.path.join(os.path.dirname(os.path.abspath(__file__)), "bd_lib.py"))
 bd = importlib.util.module_from_spec(_s); _s.loader.exec_module(bd)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "drawings")
-p = bd.Page(1600, 1080, "블록 다이어그램 v6 — 1/5 시스템 신호 흐름 (메인 보드 + TEC 모듈 2 + 외부)")
+p = bd.Page(1600, 1080, "블록 다이어그램 v6.1 — 1/5 시스템 신호 흐름 (메인 보드 + TEC 모듈 2 + 외부)")
 
 # --- main board zone
 # power section summary
@@ -36,7 +36,7 @@ p.wire([(300, 675), (350, 675), (350, 640), (398, 640)], 'sig', "GPIO·ADC", 306
 p.box(40, 185, 260, 75, "Interlock 전용 입력", ["hot 블록 NTC A·B, glycol NTC (별도 소자)", "hot 유량·tach (버퍼 2출력 분기)", "float·누수, 밸브 닫힘, 본딩 전류"], 'ilk', tsize=12, lsize=10)
 p.wire([(300, 220), (398, 220)], 'flt', "검출 입력", 318, 214)
 # bond monitor
-p.box(40, 275, 260, 65, "양액 본딩 전류 감시", ["코일 → 100 Ω shunt → AGND", "±1 mA window → HEATER 차단"], 'iso', tsize=12, lsize=10)
+p.box(40, 275, 260, 65, "양액 본딩 전류 감시", ["코일(절연 이음) → 2선 → shunt → CHASSIS", "±1 mA·연속성·self-test → HEATER"], 'iso', tsize=12, lsize=10)
 p.wire([(300, 295), (398, 295)], 'flt', "trip", 330, 290)
 p.wire([(300, 325), (380, 325), (380, 500), (398, 500)], 'ana', "ADC", 306, 340)
 

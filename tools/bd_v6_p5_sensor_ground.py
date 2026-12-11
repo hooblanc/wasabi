@@ -2,7 +2,7 @@ import importlib.util, os
 _s = importlib.util.spec_from_file_location("bd_lib", os.path.join(os.path.dirname(os.path.abspath(__file__)), "bd_lib.py"))
 bd = importlib.util.module_from_spec(_s); _s.loader.exec_module(bd)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "drawings")
-p = bd.Page(1600, 1080, "블록 다이어그램 v6 — 5/5 센서 인터페이스 · 화학 센서 절연 · 양액 접지")
+p = bd.Page(1600, 1080, "블록 다이어그램 v6.1 — 5/5 센서 인터페이스 · 화학 센서 절연 · 양액 접지")
 
 # ESP32 and I2C-0 tree
 p.box(40, 70, 200, 130, "ESP32", ["I²C-0: 센서 (mux 경유)", "I²C-1: 화학 (절연 경유)", "GPIO: HX711 (2선)", "UART ↔ STM32", "  (수온 → EZO 온도 보상)"], 'ctl', tsize=13, lsize=10)
@@ -59,18 +59,20 @@ for x, y, t, l in gb:
     p.box(x, y, 210, 22 + 14 * len(l), t, l, 'wht', tsize=12, lsize=10)
     xe = x + 210 if x < 860 else x
     p.wire([(xe, y + 20), (860, y + 20), (860, 950 if y < 940 else 971)], 'gnd', arrow=None, width=2)
-p.box(760, 770, 200, 70, "CHASSIS", ["프레임, radiator, hot·glycol", "loop 금속, 외피 금속"], 'wht', tsize=12, lsize=10)
+p.box(760, 770, 200, 70, "CHASSIS", ["프레임, radiator, hot loop", "금속, 외피 금속"], 'wht', tsize=12, lsize=10)
 p.wire([(860, 840), (860, 878)], 'gnd', arrow=None, width=2)
 # bond chain
-p.box(50, 770, 230, 120, "양액 (도체)", ["316SS 침지 코일 (← glycol loop)", "heater 피복, pump(절연)", "화학 탐침 4 (절연 영역)", "수온 RTD 피복, 수위·누수 전극"], 'iso', tsize=12, lsize=10)
-p.box(310, 770, 230, 76, "본딩 단자 → 100 Ω shunt", ["코일 316SS 피팅에 전용선 (AWG 22↑)", "shunt 양단 역병렬 diode ≥ 1 A", "(heater 피복 파손 시 clamp)"], 'iso', tsize=12, lsize=9)
+p.box(50, 770, 230, 120, "양액 (도체)", ["316SS 침지 코일 (양끝 절연 이음,", "  glycol loop와 전기 분리)", "heater 피복 (금속이면 같은 shunt)", "탐침 4 (절연), PT1000 절연 시스", "수위: 기계식 float만 (DC 전극 금지)"], 'iso', tsize=12, lsize=10)
+p.box(310, 770, 230, 76, "본딩 2선 (Kelvin) → 100 Ω", ["shunt 하단 → CHASSIS/star 직결", "역병렬 Si diode ≥ 1 A (Schottky 금지)", "본딩 단자 → CHASSIS ESD TVS"], 'iso', tsize=12, lsize=9)
 p.wire([(280, 805), (308, 805)], 'gnd', width=2)
-p.wire([(425, 846), (425, 1040), (1065, 1040), (1065, 930)], 'gnd', "shunt → AGND", 440, 1034, width=2)
-p.box(310, 880, 230, 86, "본딩 전류 감시", ["차동 증폭 ×10, 기준 1.65 V", "±1 mA = 0.65~2.65 V, RC 약 10 ms", "window ±1 mA → HEATER_EN 차단", "→ STM32 ADC (추세, 절연 열화 경보)"], 'ilk', tsize=12, lsize=9)
+p.wire([(425, 846), (425, 1040), (720, 1040), (720, 800), (758, 800)], 'gnd', "shunt 하단 → CHASSIS", 440, 1034, width=2)
+p.box(310, 880, 230, 86, "본딩 전류 감시", ["차동 ×10 (Kelvin), ±1 mA window", "→ HEATER_EN 차단, STM32 ADC", "2선 연속성 감시 → fault", "self-test ±1.5 mA 주입 (1일 1회)"], 'ilk', tsize=12, lsize=9)
 p.wire([(500, 846), (500, 878)], 'ana')
 # isolated grounds
 p.box(1240, 780, 310, 150, "절연 영역 GND (연결 없음)", ["ISO_DO, ISO_pH, ISO_ORP, ISO_EC", "각 영역 탐침 기준 전극이 영역 기준", "탐침 차폐: 영역 GND에 AFE 쪽 한 점", "같은 양액 속 기준 전극끼리", "  공통 기준이 되면 판독 왜곡 → 금지"], 'iso', tsize=12, lsize=10, dash=True)
 p.o.append('<line x1="1180" y1="860" x2="1238" y2="860" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="4 3"/>')
 p.text(1186, 852, "✕", 14, 500, '#A32D2D')
+p.box(990, 770, 230, 80, "glycol loop 누설 감시", ["cold 블록·coil·QD 금속 → 100 Ω", "→ CHASSIS, ±1 mA → 경보·출력 제한", "(TEC 단자 누설, 결로)"], 'ilk', tsize=12, lsize=9)
+p.wire([(990, 805), (962, 805)], 'gnd', width=2)
 p.legend(1240, 960, [('i2c', 'I²C'), ('spi', 'SPI'), ('ana', '아날로그·탐침'), ('gnd', 'GND·본딩')])
 p.save(os.path.join(OUT, "bd_v6_p5_sensor_ground.svg"))

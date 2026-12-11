@@ -1,6 +1,6 @@
-# 회로 상세 01 v1.3 — 입력 보호 · TEC 모듈 보호 · 이중 interlock (2026-12-11)
+# 회로 상세 01 v1.4 — 입력 보호 · TEC 모듈 보호 · 이중 interlock (2026-12-11)
 
-v1.3: 모듈 load switch R_S 6 → **5 mΩ**(저입력 fallback 7.3~8.2 A, DETAIL_02 §6-1), bus < 21 V 출력 상한 정책. v1.2: TCO 80 → **75 °C**(HP 계열 최대 운전 온도 80 °C, DETAIL_02 §0), V_SET 최소 출력 1.0 → **2.0 V**($R_b$ 66.5 kΩ, $R_e$ 1.24 kΩ — loop 이득 문제, DETAIL_02 §0)
+v1.4: 본딩 관련 fault 행 정리(양액 본딩 연속성·self-test, glycol loop 누설은 별도 경보 — DETAIL_03 v1.1). v1.3: 모듈 load switch R_S 6 → **5 mΩ**(저입력 fallback 7.3~8.2 A, DETAIL_02 §6-1), bus < 21 V 출력 상한 정책. v1.2: TCO 80 → **75 °C**(HP 계열 최대 운전 온도 80 °C, DETAIL_02 §0), V_SET 최소 출력 1.0 → **2.0 V**($R_b$ 66.5 kΩ, $R_e$ 1.24 kΩ — loop 이득 문제, DETAIL_02 §0)
 
 v1.1: REVIEW_014(L-1~L-7) 반영 — hot NTC trip 70 °C·TCO 80 °C, V_SET을 전압-전류 sink 방식으로 변경(DAC 0 V·Hi-Z 모두 최소), 모듈 과전류 6.0 A comparator, P_LIM 45 W·PGD 이후 하류 enable, fault 라인 weak pull-down·PRE_n·RESET_REQ 자격 판정, watchdog 갱신 모드, fault 표·퓨즈 협조 보완. L-5의 1 MΩ bias는 효과가 거의 없어 채택하지 않음(§3-2)
 
@@ -122,7 +122,8 @@ $$V_{OUT} = 0.8\left(1+\frac{R_t}{R_b}\right) + \frac{V_{DAC}/10}{R_e}\,R_t$$
 | 누수(냉수 구역·bay), tray 넘침 | ● | ● | ● | ● |
 | 메인 LM5069 UV/OV/fault | ● | ● | ● | ● |
 | 모듈 load switch fault (→ MOD_OK) | A | B | | |
-| 본딩 전류 > 1 mA (TEC 단자 누설 가능성) | 경보 | 경보 | ● | |
+| 양액 본딩 전류 > ±1 mA, 본딩선 연속성 상실, self-test 실패 | | | ● | |
+| glycol loop 누설 > ±1 mA (TEC 단자 누설, DETAIL_03 §1-5) | 펌웨어 경보·출력 제한 | 〃 | | |
 | interlock 전원 상실 | ● | ● | ● | ● |
 
 ### 3-4. Latch와 출력

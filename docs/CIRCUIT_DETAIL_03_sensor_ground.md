@@ -1,4 +1,6 @@
-# 회로 상세 03 — 센서 AFE · 양액 접지 · 센서 인터페이스 (2026-12-11)
+# 회로 상세 03 v1.1 — 센서 AFE · 양액 접지 · 센서 인터페이스 (2026-12-11)
+
+v1.1: REVIEW_016(N-1~N-7) 반영 — **침지 코일을 glycol loop와 절연 이음으로 분리**(shunt 우회 해소), 본딩 2선(Kelvin) 연속성·주기 self-test, Si diode, shunt 하단 CHASSIS/star 직결 + ESD TVS, 절연 소자 1차측 5 V, 양액 속 DC 전극 금지·PT1000 시스 처리, glycol loop 별도 누설 감시(TEC 단자), T12 공통모드 항목
 
 기준: CIRCUIT_ARCH_v3.4, DESIGN_BASELINE v2.0 §10. 계산: `tools/calc_sensor_afe.py`.
 부품 수치는 2026-12-11 조회본 기준(ADM3260, MAX31865). Atlas EZO 소비 전류는 datasheet 직접 조회가 안 되어 **추정값** — 구매 전 확인.
@@ -18,30 +20,39 @@
 | AGND | RTD AFE(MAX31865), NTC 모니터, VREFBUF, 본딩 전류 증폭기 | star에 1점, 대전류 귀환 경로 밖 |
 | ILK_GND | interlock 전용 LDO·comparator·latch | star에 1점 |
 | ISO_EC / ISO_pH / ISO_ORP / ISO_DO | 절연 센서 영역 4개 | **연결 없음**(절연 경계) |
-| CHASSIS | 금속 프레임, radiator, hot·glycol loop 금속, 외피 금속 부품 | star에 1점(PE 대체 기준, ESD 경로) |
+| CHASSIS | 금속 프레임, radiator, hot loop 금속, 외피 금속 부품 | star에 1점(PE 대체 기준, ESD 경로) |
+| GLY_BOND | glycol loop 금속(cold 블록, 공기 coil, 황동 QD, glycol pump 헤드) | **100 Ω shunt 경유** CHASSIS (TEC 단자 누설 감시, §1-5) |
 
 - 4층 기판: L2 = GND 전면(구역별 분할은 slot이 아니라 배치로 분리, 절연 영역만 slot), L3 = 전원
 - TEC 모듈 귀환은 입력단 바로 옆에서 star로 들어가므로 제어·절연 구역 아래를 지나지 않음(K-4)
 
-### 1-3. 양액 기준 전위와 본딩
-- **양액에 닿는 도체**: 316SS 침지 코일, heater 피복, pump(마그네틱 구동, 절연), 화학 탐침 4개, 수온 RTD 피복, 수위·누수 전극
-- **본딩**: 침지 코일의 316SS 피팅에 전용 선(AWG 22 이상)을 체결 → 메인 보드 **본딩 단자** → 100 Ω shunt → AGND/star
-  - 양액 전위가 시스템 GND에 고정됨 → 정전기·용량 결합으로 떠다니지 않음
-  - 비절연 센서(수온 RTD, 수위 전극)의 기준이 명확해짐
-- 다른 금속 loop(glycol·hot)는 CHASSIS로 본딩. glycol은 inhibitor PG라 약하게 도전성 → 코일과 glycol loop는 같은 전위군
+### 1-3. 양액 기준 전위와 본딩 (v1.1)
+- **양액에 닿는 도체**: 316SS 침지 코일, heater 피복(금속이면), pump(마그네틱 구동, 절연), 화학 탐침 4개, 수온 PT1000 시스, float switch
+- **본딩 대상 정의**: 양액에 닿는 의도적 금속 전부(코일, heater 피복)를 **오직 본딩 shunt를 거쳐서만** GND에 연결. 다른 경로 금지
+- **코일 전기 절연 (N-1)**: 침지 코일 양끝을 **절연 이음**(PVDF/PP 피팅 + 비도전 호스 구간)으로 glycol loop 금속과 분리. 이전 설계는 코일 → 황동 QD → glycol loop → CHASSIS의 약 0 Ω 경로가 100 Ω shunt와 병렬이라 누설 감시가 동작하지 않았음. inhibitor PG를 통한 잔여 병렬 경로는 수십 kΩ로 100 Ω 대비 무시 가능
+- **양액 속 다른 도체 (N-5)**: 양액 안에서 DC로 여기되는 전극 금지(본딩 코일로 전류 → 전기분해·전식) → 탱크 수위는 **기계식 float switch**만 사용. 누수 전극은 양액 밖이라 유지. PT1000 SS 시스는 **절연 시스(PTFE 피복)** 또는 본딩 노드(shunt 상단)에 연결하고 케이블 차폐는 시스와 분리
+- 결과: 양액 속 금속 본딩 노드는 316SS 코일(과 heater 피복) 하나뿐, 정상 본딩 전류 µA 이하 → 전식 위험 낮음. 절연 EZO 4영역은 각자 기준 전극으로 양액 전위를 따라가므로 측정 영향 없음
 
 ### 1-4. 본딩 전류 감시 (누설·전식 감시 + heater interlock)
 
 | 항목 | 값 |
 |---|---|
-| shunt | 100 Ω, 0.25 W, 1% |
-| 증폭 | 차동 증폭 이득 10, 기준 1.65 V(3.3 V-A 분압) → ±1 mA = 0.65 ~ 2.65 V |
-| trip | window comparator **±1 mA** (2.65 V / 0.65 V) → HEATER_EN 차단 + TEC 경보 |
-| 모니터 | 같은 출력 → STM32 ADC (경향 기록, ±0.1 mA 분해) |
-| 과전류 보호 | shunt 양단에 **역병렬 diode**(≥ 1 A): heater 피복 파손으로 24 V가 양액에 걸리면 수십~수백 mA → diode가 0.7 V로 clamp, shunt 손실 제한. 예: 양액 경로 100 Ω이면 240 mA, diode 손실 약 170 mW |
-| 필터 | RC 약 10 ms (EC 측정 교류 여기·pump 잡음 제거) |
+| 본딩선 | **2선(Kelvin)**: 코일 피팅에서 2가닥을 따로 내려 메인 보드까지. 한 가닥은 전류 경로, 한 가닥은 감지·연속성 확인 |
+| shunt | 100 Ω, 0.25 W, 1%. **하단은 CHASSIS/star 직결**(AGND 아님, N-3) |
+| 증폭 | **차동** 증폭 이득 10(shunt 양단 Kelvin 감지), 기준 1.65 V → ±1 mA = 0.65 ~ 2.65 V |
+| trip | window comparator **±1 mA** → HEATER_EN 차단 |
+| 과전류 보호 | shunt 양단 역병렬 **일반 Si 정류 diode**(≥ 1 A). Schottky 금지(0.1 V에서 µA~mA 누설로 측정 왜곡, N-2). heater 피복 파손 시 수십~수백 mA를 0.7 V로 clamp |
+| ESD | 본딩 단자 → CHASSIS 사이 TVS(≥ 5 V, 정상 측정 영역 밖) — 보충 시 손에서 들어오는 ESD를 아날로그 회로 밖으로 우회 |
+| 연속성 감시 | 2선 사이에 µA급 감지 전류 → 저항이 수 Ω을 넘으면(선 빠짐·shunt open) fault → HEATER_EN 차단 + 경보 |
+| 주기 self-test | heater OFF 상태에서 MCU가 저항을 통해 **+1.5 mA / −1.5 mA 상당 시험 전류 주입** → window 양쪽 trip과 ADC 판독 확인(1일 1회). 시험 중 trip은 latch 입력에서 구분(시험 신호로 gating), 실패 시 heater 사용 금지 + 경보 |
+| 모니터 | 같은 출력 → STM32 ADC, RC 약 10 ms |
 
-- 정상 상태 본딩 전류는 µA급 이하가 목표. 수십 µA 이상이 지속되면 절연 열화 경보(펌웨어)
+- 이전 설계의 "증폭기 출력 고착·comparator 고장·본딩선 빠짐이 모두 0 mA = 정상으로 보이는" 문제를 연속성 감시 + self-test로 해소
+
+### 1-5. glycol loop 누설 감시 (TEC 단자 누설)
+- cold 블록이 결로되면 TEC 단자(0~28 V)에서 cold 블록(glycol loop)으로 누설이 생길 수 있음. glycol loop는 이제 양액 본딩과 분리됐으므로 **별도 채널**로 감시
+- glycol loop 금속 → **100 Ω shunt → CHASSIS**, 같은 구조의 차동 증폭 + window(±1 mA) → **경보 + TEC 출력 제한**(interlock 차단이 아닌 펌웨어 경보, 지속 시 해당 string 격리)
+- 이로써 DETAIL_01의 "본딩 전류 → TEC 경보" 항목은 이 채널로 대체
 
 ## 2. 화학 센서 (Atlas EZO 4영역 개별 절연)
 
@@ -49,12 +60,14 @@
 
 | 영역 | EZO | 탐침 | 절연 소자 | 비고 |
 |---|---|---|---|---|
-| EC | EZO-EC | K 1.0 (EC 1.2~1.6 mS/cm 범위) | **I²C 절연(ISO1640급) + 1 W 절연 DC-DC 모듈** | EZO-EC 추정 소비 약 50 mA@3.3 V → ADM3260(150 mW) 여유 부족 |
+| EC | EZO-EC | K 1.0 (EC 1.2~1.6 mS/cm 범위) | **I²C 절연(ISO1640급) + 1 W 절연 DC-DC 모듈** | EZO-EC 추정 소비 약 50 mA@3.3 V → ADM3260 여유 부족 |
 | pH | EZO-pH | 실험실급 pH, BNC | **ADM3260**(I²C 2채널 + isoPower 150 mW, 2500 V rms, creepage 5.3 mm) | |
 | ORP | EZO-ORP | ORP, BNC | ADM3260 | |
 | DO | EZO-DO | galvanic DO | ADM3260 | |
 
 - 4영역의 isolated GND는 서로, 그리고 시스템 GND와 연결하지 않음(REVIEW_013 K-2)
+- **절연 소자 1차측은 5 V 레일**(N-4): ADM3260 isoPower 150 mW는 1차측 5 V 기준이고 3.3 V 1차측에서는 출력·효율이 낮아짐(효율 약 20~30%로 소자당 1차측 전류가 100 mA급 가능 — datasheet 곡선으로 확인). 3.3 V-D(1 A)는 ESP32 피크 500 mA와 함께 감당하기 어려움 → 5 V buck(2 A)에서 공급, 2차측은 3.3 V 또는 5 V(EZO 정격 내)
+- isoPower 복사 EMI: ADI 권장 PCB stitching 커패시턴스(층간 중첩) 적용, Wi-Fi 안테나와 이격
 - 절연 영역 사이 slot, slot 아래 전 층 동박 제거, creepage ≥ 2.5 mm(기능 절연)
 
 ### 2-2. 탐침 배치 (flow cell)
@@ -103,7 +116,7 @@
 |---|---|---|
 | 유량 3개(hall, open-collector) | 5 V pull-up → RC → Schmitt 버퍼(3.3 V) | STM32 timer capture. hot loop 유량은 **같은 신호를 interlock missing-pulse 회로에도** 분기(버퍼 출력 2개로 분리해 한쪽 고장이 다른 쪽에 영향 없게) |
 | pump·fan tach | 같은 방식 | STM32 capture, hot pump tach는 interlock에도 |
-| 탱크 float 2, tray 수위 | 접점 → pull-up + RC | STM32 + interlock(heater 조건) |
+| 탱크 float 2(**기계식 float switch만**, 양액 속 DC 전극 금지), tray 수위 | 접점 → pull-up + RC | STM32 + interlock(heater 조건) |
 | 누수 전극 2 | 고저항 pull-up(µA급) → comparator | interlock + STM32 |
 | 문 열림(reed) | pull-up + RC | STM32 |
 | 밸브 end-switch 4, 분기 밸브 위치 0~10 V 2 | 접점 / 분압 → ADC | STM32 + interlock(차단 밸브) |
@@ -114,11 +127,12 @@
 2. 메인 보드에서 절연 센서 구역은 전력 구역(SW node·인덕터·TEC 커넥터) 반대편
 3. 아날로그 측정(RTD, NTC, 본딩 전류)은 AGND·3.3 V-A·VREFBUF, 측정 타이밍은 TEC PWM과 동기 샘플링(STM32)
 4. EC 측정 중 pH 판독을 쉬는 시분할 측정(펌웨어, T12에서 필요성 확인)
-5. T12 soak: TEC 0 / 50 / 100% 출력별 판독 변동, 본딩 전류 추이
+5. T12 soak: TEC 0 / 50 / 100% 출력별 판독 변동, 본딩 전류 추이, **isoPower on/off·EC 여기 중 pH 변동**(절연 barrier 용량을 통한 공통모드 전류, N-6)
 
 ## 6. 남은 확인 항목
 1. Atlas EZO 4종 소비 전류(3.3 V/5 V)와 절연 carrier 권장 회로 → EC 영역 전원 방식 확정
-2. ADM3260 isoPower 출력 전류 vs EZO-pH/ORP/DO
+2. ADM3260 isoPower: 5 V 1차측 출력 전류·효율 곡선 vs EZO-pH/ORP/DO, 1차측 전류 → 5 V 예산 재계산
+2-1. 침지 코일 절연 이음 부품(PVDF/PP 피팅, 비도전 호스 구간 길이), heater 피복 재질(금속 여부)
 3. flow cell 형상(탐침 4개 + PT1000, 간격 ≥ 3 cm), 탐침 모델
 4. MAX31865 3선식 결선과 $R_{ref}$ 부품
 5. TCA9548A·PCA9615 배치와 외기 센서 케이블 길이

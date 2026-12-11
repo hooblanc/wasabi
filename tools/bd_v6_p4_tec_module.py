@@ -2,7 +2,7 @@ import importlib.util, os
 _s = importlib.util.spec_from_file_location("bd_lib", os.path.join(os.path.dirname(os.path.abspath(__file__)), "bd_lib.py"))
 bd = importlib.util.module_from_spec(_s); _s.loader.exec_module(bd)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "drawings")
-p = bd.Page(1600, 1060, "블록 다이어그램 v6 — 4/5 TEC driver 모듈 (LM5175 4-switch buck-boost, string당 1개)")
+p = bd.Page(1600, 1060, "블록 다이어그램 v6.1 — 4/5 TEC driver 모듈 (LM5175 4-switch buck-boost, string당 1개)")
 
 # connector (left)
 p.box(30, 70, 190, 960, "J1 모듈 커넥터", ["keyed, GND 먼저 / EN·PRESENT 마지막"], 'wht', tsize=12, lsize=9)

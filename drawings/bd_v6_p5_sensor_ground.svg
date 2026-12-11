@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080"><rect width="1600" height="1080" fill="#fff"/>
 <defs><marker id="a_24v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#C0392B"/></marker><marker id="a_12v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#D35400"/></marker><marker id="a_5v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#B7950B"/></marker><marker id="a_3v3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1E8449"/></marker><marker id="a_sig" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#444441"/></marker><marker id="a_i2c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#185FA5"/></marker><marker id="a_spi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#6C3483"/></marker><marker id="a_flt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#A32D2D"/></marker><marker id="a_ana" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0F6E56"/></marker><marker id="a_gnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#2C2C2A"/></marker><marker id="a_pw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#993C1D"/></marker></defs>
-<text x="20" y="30" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="18" font-weight="500" fill="#2C2C2A" text-anchor="start">블록 다이어그램 v6 — 5/5 센서 인터페이스 · 화학 센서 절연 · 양액 접지</text>
+<text x="20" y="30" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="18" font-weight="500" fill="#2C2C2A" text-anchor="start">블록 다이어그램 v6.1 — 5/5 센서 인터페이스 · 화학 센서 절연 · 양액 접지</text>
 <rect x="40" y="70" width="200" height="130" rx="5" fill="#EEEDFE" stroke="#534AB7" stroke-width="1.1"/>
 <text x="48" y="87" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="13" font-weight="500" fill="#26215C" text-anchor="start">ESP32</text>
 <text x="48" y="103" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#534AB7" text-anchor="start">I²C-0: 센서 (mux 경유)</text>
@@ -156,29 +156,30 @@
 <polyline points="960,990 860,990 860,971" fill="none" stroke="#2C2C2A" stroke-width="2"/>
 <rect x="760" y="770" width="200" height="70" rx="5" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1.1"/>
 <text x="768" y="787" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#2C2C2A" text-anchor="start">CHASSIS</text>
-<text x="768" y="803" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">프레임, radiator, hot·glycol</text>
-<text x="768" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">loop 금속, 외피 금속</text>
+<text x="768" y="803" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">프레임, radiator, hot loop</text>
+<text x="768" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#5F5E5A" text-anchor="start">금속, 외피 금속</text>
 <polyline points="860,840 860,878" fill="none" stroke="#2C2C2A" stroke-width="2"/>
 <rect x="50" y="770" width="230" height="120" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
 <text x="58" y="787" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">양액 (도체)</text>
-<text x="58" y="803" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">316SS 침지 코일 (← glycol loop)</text>
-<text x="58" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">heater 피복, pump(절연)</text>
-<text x="58" y="831" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">화학 탐침 4 (절연 영역)</text>
-<text x="58" y="845" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">수온 RTD 피복, 수위·누수 전극</text>
+<text x="58" y="803" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">316SS 침지 코일 (양끝 절연 이음,</text>
+<text x="58" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">  glycol loop와 전기 분리)</text>
+<text x="58" y="831" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">heater 피복 (금속이면 같은 shunt)</text>
+<text x="58" y="845" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">탐침 4 (절연), PT1000 절연 시스</text>
+<text x="58" y="859" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">수위: 기계식 float만 (DC 전극 금지)</text>
 <rect x="310" y="770" width="230" height="76" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1"/>
-<text x="318" y="787" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">본딩 단자 → 100 Ω shunt</text>
-<text x="318" y="803" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">코일 316SS 피팅에 전용선 (AWG 22↑)</text>
-<text x="318" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">shunt 양단 역병렬 diode ≥ 1 A</text>
-<text x="318" y="831" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">(heater 피복 파손 시 clamp)</text>
+<text x="318" y="787" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">본딩 2선 (Kelvin) → 100 Ω</text>
+<text x="318" y="803" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">shunt 하단 → CHASSIS/star 직결</text>
+<text x="318" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">역병렬 Si diode ≥ 1 A (Schottky 금지)</text>
+<text x="318" y="831" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#0F6E56" text-anchor="start">본딩 단자 → CHASSIS ESD TVS</text>
 <polyline points="280,805 308,805" fill="none" stroke="#2C2C2A" stroke-width="2" marker-end="url(#a_gnd)"/>
-<polyline points="425,846 425,1040 1065,1040 1065,930" fill="none" stroke="#2C2C2A" stroke-width="2" marker-end="url(#a_gnd)"/>
-<text x="440" y="1034" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">shunt → AGND</text>
+<polyline points="425,846 425,1040 720,1040 720,800 758,800" fill="none" stroke="#2C2C2A" stroke-width="2" marker-end="url(#a_gnd)"/>
+<text x="440" y="1034" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">shunt 하단 → CHASSIS</text>
 <rect x="310" y="880" width="230" height="86" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
 <text x="318" y="897" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#501313" text-anchor="start">본딩 전류 감시</text>
-<text x="318" y="913" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">차동 증폭 ×10, 기준 1.65 V</text>
-<text x="318" y="927" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">±1 mA = 0.65~2.65 V, RC 약 10 ms</text>
-<text x="318" y="941" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">window ±1 mA → HEATER_EN 차단</text>
-<text x="318" y="955" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">→ STM32 ADC (추세, 절연 열화 경보)</text>
+<text x="318" y="913" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">차동 ×10 (Kelvin), ±1 mA window</text>
+<text x="318" y="927" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">→ HEATER_EN 차단, STM32 ADC</text>
+<text x="318" y="941" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">2선 연속성 감시 → fault</text>
+<text x="318" y="955" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">self-test ±1.5 mA 주입 (1일 1회)</text>
 <polyline points="500,846 500,878" fill="none" stroke="#0F6E56" stroke-width="1.4" marker-end="url(#a_ana)"/>
 <rect x="1240" y="780" width="310" height="150" rx="5" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.1" stroke-dasharray="6 4"/>
 <text x="1248" y="797" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#04342C" text-anchor="start">절연 영역 GND (연결 없음)</text>
@@ -189,6 +190,12 @@
 <text x="1248" y="869" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#0F6E56" text-anchor="start">  공통 기준이 되면 판독 왜곡 → 금지</text>
 <line x1="1180" y1="860" x2="1238" y2="860" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="4 3"/>
 <text x="1186" y="852" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="14" font-weight="500" fill="#A32D2D" text-anchor="start">✕</text>
+<rect x="990" y="770" width="230" height="80" rx="5" fill="#FCEBEB" stroke="#A32D2D" stroke-width="1.1"/>
+<text x="998" y="787" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="12" font-weight="500" fill="#501313" text-anchor="start">glycol loop 누설 감시</text>
+<text x="998" y="803" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">cold 블록·coil·QD 금속 → 100 Ω</text>
+<text x="998" y="817" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">→ CHASSIS, ±1 mA → 경보·출력 제한</text>
+<text x="998" y="831" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="9" font-weight="400" fill="#A32D2D" text-anchor="start">(TEC 단자 누설, 결로)</text>
+<polyline points="990,805 962,805" fill="none" stroke="#2C2C2A" stroke-width="2" marker-end="url(#a_gnd)"/>
 <line x1="1240" y1="960" x2="1268" y2="960" stroke="#185FA5" stroke-width="2"/>
 <text x="1274" y="964" font-family="Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="10" font-weight="400" fill="#2C2C2A" text-anchor="start">I²C</text>
 <line x1="1240" y1="976" x2="1268" y2="976" stroke="#6C3483" stroke-width="2"/>

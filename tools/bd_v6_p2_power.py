@@ -2,7 +2,7 @@ import importlib.util, os
 _s = importlib.util.spec_from_file_location("bd_lib", os.path.join(os.path.dirname(os.path.abspath(__file__)), "bd_lib.py"))
 bd = importlib.util.module_from_spec(_s); _s.loader.exec_module(bd)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "drawings")
-p = bd.Page(1600, 1000, "블록 다이어그램 v6 — 2/5 Power tree (정상 최대 160 W / 40 °C fallback 170 W, 200 W budget)")
+p = bd.Page(1600, 1000, "블록 다이어그램 v6.1 — 2/5 Power tree (정상 최대 160 W / 40 °C fallback 170 W, 200 W budget)")
 
 # input chain (left to right)
 chain = [("24 V 어댑터", ["외부 KC 240 W", "40 °C derating 확인"], 'ext'),
@@ -47,13 +47,13 @@ p.box(820, 230, 220, 78, "12 V buck", ["24 → 12 V, 2 A", "정상 8 W / 최대 
 p.wire([(1120, 250), (1042, 250)], '24v', width=2)
 p.box(560, 230, 230, 106, "12 V 부하", ["Radiator fan ×3 (PWM)", "Air pump, 순환·배기 fan", "Damper", "LM5175 BIAS (모듈 A·B)"], 'ext', tsize=12, lsize=10)
 p.wire([(820, 260), (792, 260)], '12v', width=2)
-p.box(820, 380, 220, 78, "5 V buck", ["24 → 5 V, 2 A", "정상 2 W / 최대 4 W"], 'pwr', tsize=12, lsize=10)
+p.box(820, 380, 220, 78, "5 V buck", ["24 → 5 V, 2 A", "정상 3.5 W / 최대 6 W", "+ 절연 소자 1차측 ×4"], 'pwr', tsize=12, lsize=10)
 p.wire([(1120, 400), (1042, 400)], '24v', width=2)
 p.box(560, 380, 230, 50, "김서림 heater (cap)", ["5 V"], 'ext', tsize=12, lsize=10)
 p.wire([(820, 400), (792, 400)], '5v', width=2)
 p.box(820, 500, 220, 78, "3.3 V-D buck", ["5 → 3.3 V, 1 A", "ESP32 피크 약 500 mA"], 'pwr', tsize=12, lsize=10)
 p.wire([(930, 458), (930, 498)], '5v', width=2)
-p.box(560, 470, 230, 120, "3.3 V-D 부하", ["STM32G474, ESP32", "logic, TCA9548A, PCA9615", "MAX31865 (디지털측)", "챔버 센서 보드 (LDO 경유)", "절연 소자 1차측 ×4"], 'ext', tsize=12, lsize=10)
+p.box(560, 470, 230, 120, "3.3 V-D 부하", ["STM32G474, ESP32", "logic, TCA9548A, PCA9615", "MAX31865 (디지털측)", "챔버 센서 보드 (LDO 경유)", "(절연 소자는 5 V 1차측)"], 'ext', tsize=12, lsize=10)
 p.wire([(820, 530), (792, 530)], '3v3', width=2)
 p.box(820, 620, 220, 78, "3.3 V-A LDO", ["저잡음, 별도 AGND", "VREFBUF 2.5 V (STM32 내부)"], 'pwr', tsize=12, lsize=10)
 p.wire([(1000, 458), (1000, 618)], '5v', width=2)
@@ -66,8 +66,8 @@ iso = [("EC 영역", ["ISO1640 + 1 W 절연 DC-DC", "EZO-EC 추정 약 50 mA"]),
 for i, (t, l) in enumerate(iso):
     y = 260 + i * 72
     p.box(60, y, 260, 60, t, l, 'iso', tsize=12, lsize=10)
-    p.wire([(558, 540), (440, 540), (440, y + 30), (322, y + 30)], '3v3', width=1.4)
-p.text(340, 300, "3.3 V-D 1차측", 10, 500, bd.NET['3v3'])
+    p.wire([(818, 440), (440, 440), (440, y + 30), (322, y + 30)], '5v', width=1.4)
+p.text(340, 300, "5 V 1차측 (합 약 1~1.5 W)", 10, 500, bd.NET['5v'])
 # budget table
 p.box(30, 760, 760, 120, "Power budget (×1.08 손실 포함)", [
     "외기 30 °C: 약 96 W   |   35 °C: 약 129 W   |   38 °C: 약 153 W   |   40 °C: 약 156 W (thermal_v20)",
