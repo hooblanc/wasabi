@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>고추냉이 스마트팜 3D 개념 모형</title>
+<meta name="claude:search" content="고추냉이(와사비) 1포기 소형 스마트팜 장비의 3D 개념 모형. 마우스로 돌리고 확대하며 재배 챔버, 양액 탱크와 팬케이크 코일, TEC 묶음, radiator, 메인 보드, 배관 배치를 볼 수 있고 분해 보기로 상부 cap과 서비스 bay를 떼어 볼 수 있다. 회색 바탕 위 반투명 외피와 색으로 구분한 세 개의 배관 loop.">
+<style>
+/* VOICE: 차분한 엔지니어링 리뷰 화면 / IDEA: 설계 검토용 3D 뷰어 / PICTURE: 회전 가능한 장비 모형 / COLOUR: 중성 회색 + 배관 3색 / TYPE·LAYOUT: Noto Sans KR, 위 버튼 줄·가운데 뷰·아래 범례 */
+:root{color-scheme:light dark;--bg:light-dark(#f4f3ef,#161615);--panel:light-dark(#e9e7e1,#1f1f1e);--ink:light-dark(#1f1f1d,#ecebe7);--sub:light-dark(#5f5e5a,#b4b2a9);--line:light-dark(#c9c7bf,#3a3a38);--chip:light-dark(#ffffff,#262625)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+</head>
+<body>
+<style>
+header{padding:20px max(4vw,16px) 8px}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 6px;font-weight:700;text-wrap:balance}
+header p{margin:0;color:var(--sub);font-size:14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding:12px max(4vw,16px)}
+.bar button{font:500 14px "Noto Sans KR",sans-serif;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.bar button:focus-visible{outline:2px solid #378ADD;outline-offset:2px}
+#wrap{position:relative;margin:0 max(4vw,16px);height:min(72vh,720px);min-height:420px;border-radius:12px;background:var(--panel);overflow:hidden}
+.lb{position:absolute;font-size:12px;padding:2px 7px;border-radius:6px;background:var(--chip);color:var(--ink);border:1px solid var(--line);white-space:nowrap;pointer-events:none;transform:translate(-50%,-100%)}
+.lg{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub);padding:10px max(4vw,16px) 28px}
+.lg i{display:inline-block;width:20px;height:5px;border-radius:3px;margin-right:6px;vertical-align:middle}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-size:14px}
+</style>
+<header>
+<h1>고추냉이 스마트팜 3D 개념 모형</h1>
+<p>외형 40 W × 60 D × 75 H cm · 설계 기준 문서 v2.0, 측면 단면도 v12 기준 · 부품 크기와 배관 경로는 대략적인 개념 배치입니다</p>
+</header>
+<div class="bar">
+<button id="v-iso">등각</button><button id="v-front">정면</button><button id="v-side">측면</button><button id="v-back">뒤쪽</button>
+<button id="t-shell">외피 숨기기</button><button id="t-label">라벨 숨기기</button><button id="t-exp">분해해서 보기</button>
+</div>
+<div id="wrap"><div id="msg">3D 모형을 불러오는 중…</div></div>
+<div class="lg">
+<span><i style="background:#378ADD"></i>양액 loop</span><span><i style="background:#7F77DD"></i>glycol loop (냉각)</span><span><i style="background:#D85A30"></i>hot loop (방열)</span><span>드래그로 회전, 휠·두 손가락으로 확대</span>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const wrap=document.getElementById('wrap');
+const msg=document.getElementById('msg');
+if(!window.THREE){msg.textContent='3D 라이브러리를 불러오지 못했습니다.';}
+else{
+msg.remove();
+const W=()=>wrap.clientWidth,H=()=>wrap.clientHeight;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,W()/H(),1,1000);
+const rd=new THREE.WebGLRenderer({antialias:true,alpha:true});
+rd.setPixelRatio(Math.min(window.devicePixelRatio,2));rd.setSize(W(),H());wrap.appendChild(rd.domElement);
+const ctl=new THREE.OrbitControls(cam,rd.domElement);ctl.target.set(0,34,0);ctl.enableDamping=true;
+scene.add(new THREE.AmbientLight(0xffffff,0.65));
+const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(60,120,90);scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.25);dl2.position.set(-80,40,-60);scene.add(dl2);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const G={cap:new THREE.Group(),front:new THREE.Group(),bay:new THREE.Group(),pipes:new THREE.Group(),shell:new THREE.Group()};
+Object.values(G).forEach(g=>scene.add(g));
+function mat(c,o){const m=new THREE.MeshStandardMaterial({color:c,roughness:0.6,metalness:0.1});if(o!==undefined){m.transparent=true;m.opacity=o;m.depthWrite=o>0.5;}return m;}
+function box(g,s,p,c,o){const m=new THREE.Mesh(new THREE.BoxGeometry(...s),mat(c,o));m.position.set(...p);g.add(m);return m;}
+function cyl(g,r,h,p,c,rot,o){const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,28),mat(c,o));m.position.set(...p);if(rot)m.rotation.set(...rot);g.add(m);return m;}
+function edges(g,s,p,c){const e=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(...s)),new THREE.LineBasicMaterial({color:c}));e.position.set(...p);g.add(e);}
+function pipe(pts,c,r){const m=mat(c);for(let i=0;i<pts.length-1;i++){const a=V(...pts[i]),b=V(...pts[i+1]);const d=b.clone().sub(a);const t=new THREE.Mesh(new THREE.CylinderGeometry(r||0.55,r||0.55,d.length(),10),m);t.position.copy(a.clone().add(b).multiplyScalar(0.5));t.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());G.pipes.add(t);const s=new THREE.Mesh(new THREE.SphereGeometry(r||0.55,10,8),m);s.position.copy(b);G.pipes.add(s);}}
+edges(G.shell,[40,75,60],[0,37.5,0],0x5F5E5A);
+box(G.shell,[40,75,60],[0,37.5,0],0xD3D1C7,0.07);
+box(G.shell,[39.6,42,0.3],[0,43,29.9],0x9FE1CB,0.18);
+edges(G.shell,[39.6,42,0.3],[0,43,29.9],0x0F6E56);
+box(G.shell,[39.6,64,0.4],[0,32,-13],0xB4B2A9,0.12);
+box(G.cap,[40,10,43],[0,70,8.5],0x888780,0.25);edges(G.cap,[40,10,43],[0,70,8.5],0x5F5E5A);
+box(G.cap,[34,0.8,36],[0,64.3,8.5],0xFAC775);
+box(G.cap,[3,2,3],[0,63.5,22],0x2C2C2A);
+box(G.front,[39.6,2,42],[0,21,8.5],0xB4B2A9,0.55);
+box(G.front,[30,15,24],[0,10.5,12],0xB5D4F4,0.25);edges(G.front,[30,15,24],[0,10.5,12],0x185FA5);
+box(G.front,[29.4,11,23.4],[0,8.5,12],0x378ADD,0.22);
+box(G.front,[30.4,0.8,24.4],[0,18.4,12],0xD3D1C7,0.6);
+[5,7.5].forEach(y=>[3.5,6.5,9.5,12.2].forEach(r=>{const t=new THREE.Mesh(new THREE.TorusGeometry(r,0.45,8,48),mat(0x534AB7));t.rotation.x=Math.PI/2;t.position.set(0,y,12);G.front.add(t);}));
+cyl(G.front,7,10,[0,27,8],0x888780);
+cyl(G.front,6.6,0.5,[0,31.8,8],0x633806);
+cyl(G.front,1.4,7,[0,35,8],0x639922);
+for(let i=0;i<7;i++){const a=i/7*Math.PI*2,R=6+(i%2)*2,h=41+(i%3)*2.2;const st=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,9,6),mat(0x3B6D11));const top=V(Math.cos(a)*R,h,8+Math.sin(a)*R),bot=V(0,36,8);st.position.copy(top.clone().add(bot).multiplyScalar(0.5));st.quaternion.setFromUnitVectors(V(0,1,0),top.clone().sub(bot).normalize());G.front.add(st);const lf=new THREE.Mesh(new THREE.SphereGeometry(4.2,20,12),mat(0x639922));lf.scale.set(1,0.14,1);lf.position.copy(top);lf.rotation.set(Math.sin(a)*0.35,0,-Math.cos(a)*0.35);G.front.add(lf);}
+box(G.front,[24,12,3],[0,46,-10.5],0xCECBF6);edges(G.front,[24,12,3],[0,46,-10.5],0x534AB7);
+[-6,6].forEach(x=>cyl(G.front,5,1.4,[x,46,-8.4],0x5F5E5A,[Math.PI/2,0,0]));
+box(G.front,[39,0.6,6],[0,39.6,-10],0xB4B2A9,0.8);
+cyl(G.front,2,5,[-12,6,-4],0x185FA5);
+cyl(G.front,1.6,10,[-2,8,-4],0xB5D4F4,[0,0,Math.PI/2]);
+cyl(G.front,1.2,6,[8,8,-4],0xA32D2D,[0,0,Math.PI/2]);
+[-9,9].forEach(x=>{box(G.front,[9,5,2.4],[x,12,-10.6],0x85B7EB);box(G.front,[13,9,5],[x,12,-9.8],0xF1EFE8,0.25);});
+[-9,9].forEach(x=>{box(G.bay,[9,5,0.6],[x,12,-13.5],0xF1EFE8);box(G.bay,[9,5,2.4],[x,12,-15.2],0xF0997B);});
+box(G.bay,[12,36,3],[0,42,-28],0x993C1D);
+[30,42,54].forEach(y=>cyl(G.bay,5.4,2.4,[0,y,-25.4],0x444441,[Math.PI/2,0,0]));
+[34,48].forEach(y=>{const c=new THREE.Mesh(new THREE.ConeGeometry(1.6,4,16),mat(0xD85A30));c.rotation.x=-Math.PI/2;c.position.set(0,y,-32.5);G.bay.add(c);});
+box(G.bay,[0.4,20,13],[-19,42,-21.5],0x0F6E56);
+box(G.bay,[0.6,7,6],[-18.4,37,-24],0x1D9E75);box(G.bay,[0.6,7,6],[-18.4,47,-24],0x1D9E75);
+box(G.bay,[3.5,3.5,5],[-18,52,-18],0xD3D1C7);
+cyl(G.bay,2.3,5,[-2,6,-22],0x534AB7);cyl(G.bay,2.3,5,[10,6,-22],0x993C1D);
+cyl(G.bay,2,6,[-10,18,-24],0xCECBF6);
+box(G.bay,[38,2,16],[0,1,-21],0x9FE1CB,0.7);
+pipe([[3.5,7.5,12],[3.5,19.5,12],[3.5,19.5,-6],[-9,19.5,-6],[-9,14.5,-9]],0x7F77DD);
+pipe([[12.2,7.5,12],[12.2,19.5,12],[12.2,19.5,-6],[9,19.5,-6],[9,14.5,-9]],0x7F77DD);
+pipe([[-12,46,-10.5],[-17,46,-10.5],[-17,12,-12],[-13.5,12,-12]],0x7F77DD);
+pipe([[12,46,-10.5],[17,46,-10.5],[17,12,-12],[13.5,12,-12]],0x7F77DD);
+pipe([[-9,9.5,-12],[-9,4,-13],[-2,4,-20]],0x7F77DD);
+pipe([[-2,8.5,-22],[-10,15,-24]],0x7F77DD);
+pipe([[-9,12,-16.4],[-6,25,-26.5]],0xD85A30,0.6);
+pipe([[5,59,-27],[13,59,-22],[13,8.5,-22],[10,8.5,-22]],0xD85A30,0.6);
+pipe([[10,3.5,-22],[9,3.5,-16.5],[9,9.5,-16.4]],0xD85A30,0.6);
+pipe([[-9,12,-16.4],[9,12,-16.4]],0xD85A30,0.6);
+pipe([[-12,4,1],[-12,4,-4]],0x378ADD,0.5);
+pipe([[-10,6,-4],[-7,8,-4]],0x378ADD,0.5);
+pipe([[3,8,-4],[5,8,-4]],0x378ADD,0.5);
+pipe([[11,8,-4],[14,8,-4],[14,24,-2],[5,24,5],[3,23,8]],0x378ADD,0.5);
+pipe([[-3,22,11],[-3,19,11],[-3,17,12]],0x378ADD,0.5);
+const L=[["상부 cap: LED·카메라",[0,76,8],'cap'],["재배 챔버 (유리문)",[-13,58,28],'front'],["와사비",[0,48,8],'front'],["화분",[8,29,16],'front'],["공기 coil + fan",[0,54,-9],'front'],["양액 탱크 + 팬케이크 코일 2단",[-8,19,24],'front'],["양액 pump · flow cell · heater",[-4,12,-2],'front'],["TEC 묶음 ×2 (칸막이)",[0,17,-14],'bay'],["360 radiator + fan (뒤로 배기)",[0,62,-28],'bay'],["메인 보드 + TEC 모듈",[-19,55,-21],'bay'],["pump (glycol · hot)",[4,11,-23],'bay'],["응결수 증발 tray",[0,4,-24],'bay'],["서비스 bay",[15,36,-22],'bay']];
+const lbs=L.map(([t,p,g])=>{const d=document.createElement('div');d.className='lb';d.textContent=t;wrap.appendChild(d);return {d,p:V(...p),g};});
+let showL=true,showS=true,exp=0,expT=0;
+function setView(p){cam.position.set(...p);ctl.target.set(0,34,0);ctl.update();}
+setView([115,85,135]);
+document.getElementById('v-iso').onclick=()=>setView([115,85,135]);
+document.getElementById('v-front').onclick=()=>setView([0,40,190]);
+document.getElementById('v-side').onclick=()=>setView([190,40,0]);
+document.getElementById('v-back').onclick=()=>setView([-110,85,-140]);
+const bS=document.getElementById('t-shell');bS.onclick=()=>{showS=!showS;bS.textContent=showS?'외피 숨기기':'외피 보이기';};
+const bL=document.getElementById('t-label');bL.onclick=()=>{showL=!showL;bL.textContent=showL?'라벨 숨기기':'라벨 보이기';};
+const bE=document.getElementById('t-exp');bE.onclick=()=>{expT=expT?0:1;bE.textContent=expT?'조립 상태로':'분해해서 보기';};
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const off={cap:V(0,14,0),bay:V(0,0,-22)};
+function tick(){requestAnimationFrame(tick);exp=reduce?expT:exp+(expT-exp)*0.12;G.cap.position.copy(off.cap.clone().multiplyScalar(exp));G.bay.position.copy(off.bay.clone().multiplyScalar(exp));G.pipes.visible=exp<0.05;G.shell.visible=showS&&exp<0.05;
+ctl.update();rd.render(scene,cam);const w=W(),h=H();
+lbs.forEach(l=>{if(!showL){l.d.style.display='none';return;}const p=l.p.clone().add(l.g==='cap'?G.cap.position:l.g==='bay'?G.bay.position:V(0,0,0));p.project(cam);if(p.z>1){l.d.style.display='none';return;}l.d.style.display='block';l.d.style.left=((p.x+1)/2*w)+'px';l.d.style.top=((1-p.y)/2*h)+'px';});}
+tick();
+const ro=new ResizeObserver(()=>{cam.aspect=W()/H();cam.updateProjectionMatrix();rd.setSize(W(),H());});ro.observe(wrap);
+}
+}
+</script>
+</body>
+</html>
