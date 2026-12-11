@@ -29,8 +29,7 @@ p.box(1300, 220, 270, 70, "MAX31865", ["PT1000 3선식, R_ref 4.02 kΩ 0.1%", "1
 p.wire([(1435, 220), (1435, 192)], 'spi', "SPI", 1442, 210)
 p.box(1300, 310, 270, 66, "NTC ×7 → 10 kΩ 분압", ["glycol 공급·복귀, hot loop, heater,", "화분, LED·cap, 모듈 A·B (커넥터)"], 'sen', tsize=12, lsize=10)
 p.wire([(1580, 343), (1590, 343), (1590, 130), (1572, 130)], 'ana', arrow='end')
-p.wire([(1240, 130), (1298, 130)], 'sig', "UART", 1250, 124, arrow='both')
-p.text(1100, 135, "← ESP32", 11, 500, bd.NET['sig'])
+p.wire([(200, 68), (200, 48), (1400, 48), (1400, 68)], 'sig', "UART 1 Mbps + CRC (ESP32 ↔ STM32: 수온 → EZO 온도 보상, 설정·상태)", 620, 43, arrow='both')
 
 # chemical sensors: isolated domains in flow-cell order
 p.zone(280, 420, 990, 300, "화학 센서 4영역 개별 절연 (영역 GND 서로·시스템 GND와 연결 없음, slot + creepage ≥ 2.5 mm)", 'iso')
