@@ -8,3 +8,10 @@ _autosave-*
 # Python
 __pycache__/
 *.pyc
+
+# KiCad / generator
+*.kicad_prl
+*-backups/
+fp-info-cache
+__pycache__/
+skidl_REPL*

@@ -113,14 +113,14 @@
 | 40 °C | **수온 16 / 공기 17 °C (hard limit)** | 4.90 A / **25.6 V** | 약 166 W |
 
 - turbulator 없이는 정상 38 °C 175 W, fallback 40 °C 도달 불가 → **turbulator(또는 동급 블록)가 설계 성립 조건**
-- 40 °C fallback은 string 전압 25.6 V → **LM5176 출력단(출력 커패시터·FET) 정격 ≥ 35 V, 운용 상한 28 V**로 상향(TEC 2S Vmax 약 33 V, REVIEW_011 ②-c). 장시간 운전 대상이 아니므로 **예비 TEC cartridge 1조 상비**, 고장 후 24 h 내 교체
+- 40 °C fallback은 string 전압 25.6 V → **LM5175 출력단(출력 커패시터·FET) 정격 ≥ 35 V, 운용 상한 28 V**로 상향(TEC 2S Vmax 약 33 V, REVIEW_011 ②-c). 장시간 운전 대상이 아니므로 **예비 TEC cartridge 1조 상비**, 고장 후 24 h 내 교체
 - **fallback 시 환기도 정지**(현열·잠열 약 4~9 W 감소)해 수온 15 °C 복귀 여유 확보 (②-b)
 - **수온 16 °C hard limit의 예외**: string 고장 fallback 중 최대 24 h까지 16 °C 운전 허용, 그 외에는 16 °C 초과 금지 (②-a)
 - 이전 표(v1.8, 맞춤 블록 38 °C 129 W)는 `optable_v18.py`에 보존
 
 - 민감도 (REVIEW_003): $R_c$·$R_h$가 각각 0.10이면 38 °C에서 약 190 W 이상 → 시제품 실측이 설계 성립의 전제
-- string 전압 정상 운전 약 10~15 V (HP-127). **단일 string fallback은 약 19 V(HP-127, 40 °C·조명 소등), 범용 TEC면 19.9~22.1 V까지 필요 → TEC string driver를 4-switch buck-boost(TI LM5176, 출력 0.8~28 V)로 구성**하여 24 V bus 강하·TEC 저항 상승과 무관하게 전압 여유 확보 (REVIEW_005 E-2)
-- **구동 구조 (F-2)**: LM5176은 CV 운전 + 출력 전압 지령(STM32G4 DAC/PWM-RC). STM32G4가 INA240으로 string 전류를 측정해 **바깥 전류 loop(약 1 kHz)** 구성. LM5176 전류 제한은 MCU 독립 하드웨어 과전류 보호로 사용. 스위칭 주파수 **150~200 kHz** (24 V → 0.8 V, duty 약 3%에서 최소 on-time 여유 확보, G-8)
+- string 전압 정상 운전 약 10~15 V (HP-127). **단일 string fallback은 약 19 V(HP-127, 40 °C·조명 소등), 범용 TEC면 19.9~22.1 V까지 필요 → TEC string driver를 4-switch buck-boost(TI LM5175, 출력 2.0~28.3 V)로 구성**하여 24 V bus 강하·TEC 저항 상승과 무관하게 전압 여유 확보 (REVIEW_005 E-2)
+- **구동 구조 (F-2)**: LM5175은 CV 운전 + 출력 전압 지령(STM32G4 DAC/PWM-RC). STM32G4가 INA240으로 string 전류를 측정해 **바깥 전류 loop(약 1 kHz)** 구성. LM5175 전류 제한은 MCU 독립 하드웨어 과전류 보호로 사용. 스위칭 주파수 **150~200 kHz** (24 V → 0.8 V, duty 약 3%에서 최소 on-time 여유 확보, G-8)
 - **string staging (F-1)**: 필요 냉각량이 약 25 W 미만이면 1 string만 운전, 운전 string을 매일 교대. 정지 판단은 hysteresis + 최소 on/off 시간. 출력 하한 0.8 V로 저전류 연속 운전이 가능해 on/off cycling 최소화
 
 ### 5.4 가열 (겨울)
@@ -134,7 +134,7 @@
 
 - 외부 KC 인증 **24 V 240 W급**(40 °C derating 확인), 잠금형 커넥터(≥ 10 A)
 - 24 V 입력 보호 → 24 V bus(interlock 차단 FET)
-- 분기: **TEC string A/B driver (각각 LM5176 4-switch buck-boost, 0.8~28 V, 최대 6 A, 바깥 전류 loop)** / heater driver / LED CC 4채널 / **24 V 직결(공용 pump 3대 PWM, coil fan 2(IP67 24 V 모델))** / 12 V buck(air pump, radiator fan 3, 순환·환기 fan, 밸브, damper) / 5 V buck(Pi, 카메라, 김서림 heater) / 3.3 V buck(MCU, 센서) → Isolated DC-DC(EC, pH, ORP, DO)
+- 분기: **TEC string A/B driver (각각 LM5175 4-switch buck-boost, 2.0~28.3 V, 최대 6 A, 바깥 전류 loop)** / heater driver / LED CC 4채널 / **24 V 직결(공용 pump 3대 PWM, coil fan 2(IP67 24 V 모델))** / 12 V buck(air pump, radiator fan 3, 순환·환기 fan, 밸브, damper) / 5 V buck(김서림 heater, 3.3 V 입력, 절연 소자 1차측; 카메라는 24 V 급전 + 현지 buck) / 3.3 V buck(MCU, 센서; 5 V에서) → Isolated DC-DC(EC, pH, ORP, DO)
 - 기타 부하(MISC) **28 W**로 재산정 (D5 3대 저속 9~15 W 반영, REVIEW_006 F-3). HP-127 기준 총전력 150 W 미만 유지
 - Power budget manager **200 W 상한**, 우선순위: 수온 > 공기 온도 > 제습(glycol 저온) > 조명
 - 보드는 radiator 배기 경로 위 → 전해 커패시터 105 °C·장수명, Pi 온도 derating 확인 (C-7)
@@ -145,6 +145,9 @@
 - 블록 우회 3-way 밸브 삭제. 양액 귀환수를 침지 코일 쪽으로 토출해 외측 열전달 확보
 - 유량 0.5~1.5 L/min (화분 공급·DO 기준, 블록 난류 조건 불필요)
 - 산소: air stone + linear air pump — **방진 mount + 흡음 함**, 소음 할당 ≤ 20 dB(A) (REVIEW_008 H-4)
+  - **air 라인 check valve 필수**(정전 시 양액 siphon 역류 방지) + air pump는 최고 수위보다 위에 두거나 라인을 수면 위로 한 번 높이 띄움(D72)
+  - **상시 운전**(DO on/off 제어 안 함). PWM은 야간 저소음 모드의 유량 감소에만 사용
+  - **DO 경보**: 포화도 < 80% 경고, < 60% 알림(air pump·air stone 막힘을 간접 검출). DO 탐침은 galvanic(EZO-DO) 유지 → flow cell 유량 유지가 측정 조건
 - 접액 재질: 식품 등급, **Cu·Al·황동 접액 금지**. **양액측 무누수 QD는 PP / PVDF / POM 또는 316SS** (황동은 glycol·hot loop에만, REVIEW_005 E-1)
 - **양액 pump 흡입 strainer**(자갈 미립자·뿌리 조각 차단)
 - **pump 흡입 조건 (F-3)**: 3대 모두 flooded suction(pump를 탱크·팽창 탱크 최저 수위보다 아래), air stone과 양액 pump 흡입구 사이 baffle·이격(기포 흡입 방지)
@@ -192,7 +195,7 @@ v1.0과 동일
 | 품목 | 주기 |
 |---|---|
 | pH 전극 | 약 1년 (보정 1~2개월) |
-| Optical DO cap | 1~2년 |
+| Galvanic DO 막·전해액 (Atlas EZO-DO, Lab Grade 탐침) | 막 손상·응답 저하 시 교체, 전해액 보충. 교정 월 1회 (2026-12-12 galvanic 유지 결정) |
 | Air stone | 3~6개월 |
 | Radiator·fan 필터 청소 | 월 1회 ($\hat R_h$ 알림) |
 | 공기 coil 청소 | 분기 (QD로 탈착 후 세척) |
@@ -251,6 +254,9 @@ v1.0과 동일
 | D68 | REVIEW_011: LM5176 출력단 ≥ 35 V·운용 상한 28 V, fallback 환기 정지, 16 °C 24 h 예외, 밸브 full-port·월 1회 시험·고착 로직, 블록 구매 조건(insert 가능), 직렬+bypass 대안 T2 비교 | REVIEW_011 |
 | D69 | TEC driver **LM5176 → LM5175**: LM5176은 CCM 전용(역전류 가능), LM5175는 MODE 핀으로 DCM(diode emulation) 선택. 모듈 독립 OVP(V_OUT 분압 + comparator 30 V), 모듈 load switch LM5069-1(TCO는 UVLO 상단 직렬) | CIRCUIT_DETAIL_01 |
 | D70 | 침지 코일 양끝 **절연 이음**(PVDF/PP + 비도전 호스)으로 glycol loop와 전기 분리, 양액 본딩은 2선 + 100 Ω shunt(→ CHASSIS) 단일 경로, 양액 속 DC 전극 금지(수위는 기계식 float), glycol loop 별도 누설 감시 | REVIEW_016 / CIRCUIT_DETAIL_03 v1.1 |
+| D71 | REVIEW_017: 입력 퓨즈 15 A T + 커넥터 ≥ 15 A, 24 V 직결 부품 ≥ 60 V, TEC 모듈 커넥터 2×10(VIN·PGND 각 4핀), MOD_OK 기동 blanking, EN 직렬 10 kΩ, AGND_S 10 Ω, BIAS는 모듈 VIN 있을 때만, V_SET sink blanking 중 0. **TEC 모듈 회로도 rev A** (`hw/tec_module/`) | REVIEW_017 / CIRCUIT_DETAIL_02 v1.2 |
+| D72 | DO 탐침 galvanic(EZO-DO) 유지(사용자 결정), air 라인 check valve, air pump 상시 운전, DO 경보 80 % / 60 % | 2026-12-12 사용자 |
+| D73 | TEC 모듈 회로도 rev B: 전원/신호 커넥터 분리(Mini-Fit 2×2 + keyed box header 2×8), 외부 boot diode, VOSNS 출력 커패시터, RT 150 k, SYNC AC 결합, REF_OUT 차동 측정, OT 90 °C, 심볼–footprint pad 자동 검사 | REVIEW_018 / LM5175 datasheet / DETAIL_02 v1.3 |
 
 ## 14. 미결 / 다음 단계
 1. **REVIEW_010 판정 P0 Go**: 상용 블록 2~3종 + turbulator + 침지 코일 구매 → P0 bench(T1, T2), RFQ_air_coil_v3 발송. P2는 hot box 준비 후

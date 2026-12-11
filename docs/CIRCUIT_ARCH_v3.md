@@ -1,4 +1,8 @@
-# 회로 아키텍처 v3.6 (CIRCUIT_ARCH_v3) — 2026-12-11
+# 회로 아키텍처 v3.8 (CIRCUIT_ARCH_v3) — 2026-12-12
+
+v3.8: REVIEW_018 — TEC 모듈 커넥터를 **전원 Mini-Fit Jr 2×2 + 신호 keyed box header 2×8**로 분리, PRESENT last-mate 요구 삭제(정비 모드 LS 무전원 절차로 대체), REF_OUT 추가(메인 ADC 차동 측정), 상태선 정리(MOD_OK·PRESENT·LS PGD)
+
+v3.7: REVIEW_017 — 구버전 값 정리(출력 2.0~28.3 V, 200 kHz, 2차 LC 삭제, TCO 75 °C·LM5069-1 UVLO 직렬), 입력 퓨즈 15 A T + 커넥터 ≥ 15 A, TEC 모듈 커넥터 2×10(VIN·PGND 각 4핀, 8.2 A 연속), 24 V 직결 부품 ≥ 60 V 규칙, MOD_OK blanking·EN 직렬 저항·AGND_S 직렬 저항·BIAS 게이팅. TEC 모듈 회로도 rev A: `hw/tec_module/`
 
 v3.6: REVIEW_016 — 절연 소자 1차측 5 V, 침지 코일 절연 이음·양액 본딩 2선 + self-test, glycol loop 누설 감시 채널
 
@@ -23,7 +27,7 @@ v1 대비 변경: TEC 2차 차단 경로(bimetal) + fail-safe 극성 + 유량 �
 | 보드 | 위치 | 내용 |
 |---|---|---|
 | **메인 보드** (4층, conformal coating) | bay 안 칸막이 쪽 중간 높이, drip shield 아래 | **전력 구역**: 입력단(역접·TVS·EMI·hot-swap), 24 V bus, 12 V / 5 V / 3.3 V, heater·LED·pump·fan·밸브 driver, TEC 모듈 커넥터 ×2 / **제어 구역**: STM32G4, ESP32, RTC + supercap, 수온 RTD AFE / **interlock 구역**: 이산 logic, latch, window watchdog, 본딩 전류 감시 / **절연 센서 구역**: **EC / pH / ORP / DO 4영역**(같은 양액의 기준 전극끼리 공통 기준 금지, K-2) 각각 절연 DC-DC + 절연 I²C(EZO I²C 모드) + EZO 소켓, 탐침 커넥터는 보드 가장자리 |
-| **TEC driver 모듈 A / B** | 메인 보드에 꽂음(board-to-board) | LM5175 + FET + 인덕터 + INA240 + 출력 LC + OVP. 두 모듈 호환, 예비 1개. bench 단독 시험(T8) 가능 |
+| **TEC driver 모듈 A / B** | 메인 보드에 꽂음(board-to-board) | LM5175 + FET + 인덕터 + INA240 + 독립 OVP·OC·음전류·과온 comparator + 모듈 3.3 V LDO. 두 모듈 호환, 예비 1개. bench 단독 시험(T8) 가능 |
 | **카메라** | 상부 cap | Pi Zero 2 W + Camera Module 3 Wide, 녹색 보조 LED. **24 V 급전 + 현지 5 V buck**(약 70 cm 케이블 전압 강하 회피) |
 | **예비** | — | **실장 완료 예비 메인 보드 1장 + TEC 모듈 1개** (단일 보드 SPOF 대응, K-4) |
 
@@ -37,18 +41,19 @@ v1 대비 변경: TEC 2차 차단 경로(bimetal) + fail-safe 극성 + 유량 �
 
 | 신호 | 방향 | 비고 |
 |---|---|---|
-| 24 V × 3핀 이상, GND × 3핀 이상 (또는 power blade) | 메인 → 모듈 | 55 °C에서 5.5 A + 여유. **GND 먼저 접촉** |
-| AGND sense (Kelvin) | — | V_SET·I_SNS·V_OUT 기준. GND 접촉저항에 의한 오차(5.5 A × 5 mΩ ≈ 27 mV) 제거 |
-| EN | 메인 → 모듈 | **모듈 쪽 pull-down**, active-high, **마지막 접촉** |
+| **전원 커넥터 Mini-Fit Jr 2×2** (24 V ×2, GND ×2, 9 A/핀, 잠금·극성) | 메인 → 모듈 | **연속 8.2 A**(18 V 입력·28 V/5 A), **단시간 12.3 A**(LS I_LIM 최대) |
+| **신호 커넥터 keyed box header 2×8** | — | 12 V, AGND_S, SYNC, EN, V_SET, I_SNS_OUT, **REF_OUT**, V_OUT_MON, MOD_NTC_OUT, MOD_OK, PRESENT, TCO ×2, GND ×3. 메인 ADC 입력은 모두 ≤ 2.4 V(VREFBUF 2.5 V) |
+| AGND sense (Kelvin) | — | V_SET·I_SNS·V_OUT 기준. **메인 쪽은 ADC 차동 기준으로만 사용, 메인 GND에 묶지 않음.** 모듈 쪽 10 Ω 직렬 (REVIEW_017 R-3) |
+| EN | 메인 → 모듈 | **모듈 쪽 10 kΩ 직렬 + 100 kΩ pull-down**, active-high(local fault가 우선, R-2) |
 | V_SET | 메인 → 모듈 | **모듈 쪽 기본값 = 최소 출력** (커넥터 빠짐·반삽입 시 최소) |
 | I_SNS (차동 또는 AGND 기준) | 모듈 → 메인 | INA240 출력, 양·음전류 |
 | **V_OUT 모니터** | 모듈 → 메인 | open string 판정, Seebeck pre-bias 측정 후 ramp |
 | SYNC | 메인 → 모듈 | 180° interleave |
-| **12 V (BIAS)** | 메인 → 모듈 | LM5175 BIAS 공급(VCC LDO 손실 감소) |
-| PGOOD, OVP | 모듈 → 메인 | **open = fault**로 읽히는 pull 방향 |
+| **12 V (BIAS)** | 메인 → 모듈 | LM5175 BIAS 공급. 모듈 VIN이 있을 때만 모듈 안 P-FET로 인가(R-4) |
+| MOD_OK | 모듈 → 메인 | push-pull high = 정상. = OVP·OC·음전류·과온 없음 ∧ (기동 blanking 약 26 ms ∨ PGOOD). 메인은 자기 EN_A 지연 신호로 자격 판정(모듈 무전원 = low, R-1) |
 | **모듈 NTC** | 모듈 → 메인 | FET·인덕터 derating |
-| **PRESENT** | 모듈 → 메인 | last-mate 짧은 핀 |
-| TCO 루프 (2핀) | — | hot 블록 bimetal을 load switch gate 구동선에 직렬 (아래) |
+| **PRESENT** | 모듈 → 메인 | 모듈 쪽 PGND loop, 메인 pull-up. last-mate는 구현하지 않음 — 모듈 착탈은 정비 모드(LS 무전원)에서만 |
+| TCO 루프 (2핀) | — | hot 블록 bimetal 75 °C를 **모듈 LM5069-1 UVLO 분압 상단에 직렬**(TEC 출력 커넥터 → 모듈 → 메인) |
 
 - 커넥터는 **keyed**(역삽입 방지). TEC 출력은 모듈의 별도 잠금형 커넥터(≥ 6 A)
 - **모듈별 high-side load switch**(메인 보드, 돌입 제한 + 전류 제한): 정비 모드에서 해당 모듈을 무전원으로 만든 뒤 교체(핫플러그 금지 원칙 + 실수 대비)
@@ -61,7 +66,7 @@ v1 대비 변경: TEC 2차 차단 경로(bimetal) + fail-safe 극성 + 유량 �
 |---|---|---|---|---|---|
 | 24 V 입력 | 외부 어댑터 24 V 240 W(40 °C derating 확인) | 전체 | 160 W | 170 W(40 °C fallback, 분기 밸브 유지 전력 포함) | |
 | 입력단 | 역접 보호(ideal diode), TVS, **CM choke + π filter**, hot-swap + circuit breaker | 24 V bus | 7 A | 8 A + 돌입 | 후보 LM74700, LM5069 + 외부 FET |
-| TEC A / B | LM5175 ×2, **SYNC 180° interleave**, 0.8~28 V(출력단 정격 ≥ 35 V), **OVP 약 30 V** | TEC 2S string | 2.96 A / 16.9 V (string당) | 4.90 A / 25.6 V (1 string), 입력 약 5.5 A | INA240, 가지 fuse |
+| TEC A / B | LM5175 ×2, **SYNC 200 kHz 180° interleave**, **2.0~28.3 V**(출력단 정격 ≥ 35 V → 50 V 부품), **독립 OVP 30 V** | TEC 2S string | 2.96 A / 16.9 V (string당) | 4.90 A / 25.6 V (1 string), 입력 24 V에서 5.5 A·18 V에서 7.3 A | INA240, 모듈 LS |
 | Heater | **high-side relay + low-side FET**(OFF 시 발열체 양단 무전위) | 40 W | 겨울 전용 | 1.7 A | 온도 퓨즈 직렬 |
 | LED | buck CC 4채널 | 최대 26 W | 17 W | 26 W | string Vf < 약 21 V(buck headroom), cap 과온 derating |
 | 24 V 직결 | PWM low-side + tach | pump 3(D5), coil fan 2 | 13 W | 17 W + 돌입 | 채널별 soft-start, 순차 기동, 가지 PTC |
@@ -77,18 +82,20 @@ v1 대비 변경: TEC 2차 차단 경로(bimetal) + fail-safe 극성 + 유량 �
 
 - MISC 합계는 분기 밸브 유지 전력(2~6 W)만큼 늘어남 → 기준 문서의 기타 28 W를 **약 32 W**로 재산정 필요(40 °C fallback 약 170 W, 200 W 상한 이내)
 - 모든 가지에 fuse 또는 PTC(배선 소선 보호)
+- **24 V bus 직결 소자 입력 정격 ≥ 60 V** (입력 TVS clamp 약 53 V, REVIEW_017 S-7): 12 V·5 V buck, LED buck, pump·밸브 driver FET, 카메라 현지 buck, 모듈 LDO, interlock LDO, bus 커패시터. LM5175는 VIN abs 60 V
+- **bus < 21 V**: TEC 출력 상한 축소(140 W)와 함께 LED buck headroom 부족으로 감광됨 — 같은 방향의 정책으로 허용 (S-6)
 - 입력 hot-swap 정격은 정상 7 A + 돌입 기준, pump 3대 순차 기동
 
 ## 3. TEC driver 설계 포인트
-1. **구조**: LM5175 CV 운전, 바깥 전류 loop는 STM32G4 + INA240 약 1 kHz(내부 voltage loop crossover의 1/10 이하). LM5175 평균 전류 제한 = MCU 독립 HW 과전류 보호
+1. **구조**: LM5175 CV 운전(내부 crossover 약 4 kHz), 바깥 전류 loop는 STM32G4 + INA240, **샘플링 1 kHz·loop 대역 ≤ 50 Hz**. LM5175 평균 전류 제한 = MCU 독립 HW 과전류 보호
 2. **FB 주입 극성 (fail-safe)**: divider 기본값이 **출력 최소**가 되게 구성하고, DAC는 출력을 **올리는** 방향으로 주입. STM32 reset으로 DAC가 Hi-Z가 되면 출력은 최소로 감
 3. **OVP 약 30 V**: FB 저항 open 등으로 출력이 폭주해도 TEC 2S Vmax(약 33 V) 이하에서 정지
 4. **Seebeck pre-bias·역전류 (J-2)**: 동기식 4-switch를 FPWM으로 운전하면 전류 sink가 가능해, 정지 직후 Seebeck 약 4 V가 걸린 상태에서 설정값이 그보다 낮으면 **TEC에 역전류가 흘러 cold면을 가열**하고 입력으로 역급전함
-   - 저부하는 DCM(diode emulation) 운전 — LM5175 지원 여부 datasheet 확인 필요
+   - 저부하는 DCM(diode emulation) 운전 — LM5175 MODE 핀으로 확인됨(DETAIL_01 §0-1)
    - 기동 시 출력 전압을 먼저 측정해 그 값부터 ramp
    - INA240 음전류 감지 → 해당 string 차단
-5. **출력 필터**: FB는 1차 출력단에서 취함. 2차 LC 필터는 loop 밖에 두고 damping RC로 Q ≤ 1. 출력 ripple 목표 ≤ 10% p-p
-6. **f_sw 150~200 kHz**, 두 driver는 SYNC 180° interleave
+5. **출력 필터**: 2차 LC 필터 삭제(출력 커패시터만으로 ripple 0.2~0.5%, DETAIL_02 §4). 커넥터 쪽 ferrite + 1 µF(DNP 옵션)만
+6. **f_sw 200 kHz**(STM32 SYNC, RT는 약 175 kHz), 두 driver는 180° interleave
 7. **open string 판정**: 전압 상승 + 전류 약 0 → open 경보, 해당 cold 블록 밸브 닫는 시퀀스로 연결
 8. **격리 밸브 interlock**: 밸브 end-switch "닫힘" 또는 위치 불일치 → 해당 string EN 차단
 9. string staging: 25 W 미만은 1 string 운전, 매일 교대
@@ -108,12 +115,12 @@ v1 대비 변경: TEC 2차 차단 경로(bimetal) + fail-safe 극성 + 유량 �
 | **코일 본딩 전류 > 약 1 mA** | shunt + 증폭 + comparator | **heater 차단**(GFCI 역할) + 경보 |
 | 누수(냉수 구역·bay), tray 넘침 | 전극형 → comparator | heater 차단, pump 정지, 경보 |
 | STM32G4 hang | 외부 window watchdog | TEC·heater 차단 |
-| **TCO 개방**(hot 블록 70~80 °C) | TCO 상태선(open = fault) | 해당 string latch trip (K-3) |
-| TEC 모듈 PGOOD·OVP·PRESENT 이상 | 상태선(open = fault) | 해당 string 차단 |
+| **TCO 개방**(hot 블록 75 °C) | TCO 상태선(open = fault) | 해당 string latch trip (K-3) |
+| TEC 모듈 MOD_OK low(EN_A 지연 후) / PRESENT 이상 / 모듈 LS PGD low | 상태선 | 해당 string 차단 |
 | interlock 전원 상실 | 설계 규칙(pull-down·NC relay) | EN·relay 모두 차단 |
 
 **2차 경로: 수동 소자, 전원·logic·MCU 모두와 독립**
-- hot 블록마다 **bimetal thermal cutoff(NC, 70~80 °C, KSD301급)** → **모듈별 load switch의 gate 구동선에 직렬**(소전류, DC 5 A 차단 정격 문제 회피, K-3). 자동 복귀형이어도 TCO 상태가 latch에 들어가 재기동 반복 없음. 수동 복귀형 사용도 가능
+- hot 블록마다 **bimetal thermal cutoff(NC, 75 °C ±3, KSD301급)** → **모듈별 load switch(LM5069-1) UVLO 분압 상단에 직렬**(소전류, DC 5 A 차단 정격 문제 회피, K-3). UVLO 핀 100 nF + twisted pair(R-5). 자동 복귀형이어도 TCO 상태가 latch에 들어가 재기동 반복 없음. 수동 복귀형 사용도 가능
 - heater: 온도 퓨즈(비복귀) 직렬
 
 **fail-safe 규칙**
@@ -123,7 +130,7 @@ v1 대비 변경: TEC 2차 차단 경로(bimetal) + fail-safe 극성 + 유량 �
 - 펌웨어는 상태 읽기와 reset 요청만
 
 ## 5. 센서와 양액 접지
-**양액에 닿는 금속·전극**: 316SS 침지 코일(→ glycol loop → Cu 블록, TEC 세라믹으로 절연), heater 피복, pump(마그네틱 구동), EC·pH·ORP·DO 탐침, 수온 RTD 피복
+**양액에 닿는 금속·전극**: 316SS 침지 코일(양끝 절연 이음으로 glycol loop와 전기적으로 분리, DETAIL_03 §1-3), heater 피복, pump(마그네틱 구동), EC·pH·ORP·DO 탐침, 수온 RTD 피복
 
 1. **화학 센서는 4영역 개별 절연**(EC / pH / ORP / DO). 같은 양액에 담긴 기준 전극끼리 공통 기준 금지 (K-2)
 2. **양액 기준 전위**: 침지 코일을 시스템 GND에 한 점 본딩. 본딩선 전류 감시 = 누설·전식 감시 + heater interlock(>1 mA)
@@ -152,7 +159,7 @@ v1 대비 변경: TEC 2차 차단 경로(bimetal) + fail-safe 극성 + 유량 �
 | STM32G4 | DAC | V_SET ×2 (분기 밸브 0~10 V는 PWM + 필터 + 증폭) | 2 |
 | STM32G4 | 타이머 capture | pump tach 3, coil fan tach 2, radiator fan tach 3, 유량 3 | 11 |
 | STM32G4 | PWM 출력 | pump 3, coil fan 2, radiator fan 3, LED dimming 4, heater 1, 순환·배기 fan 2, air pump 1, 분기 밸브 2 | 18 |
-| STM32G4 | GPIO | 차단 밸브 H-bridge 4, end-switch 4, interlock 상태·reset 약 10, 모듈 PRESENT·PGOOD·OVP·TCO 8, float 2, 누수 2, tray 수위 1, 문 열림 1, damper 위치 1 | 약 33 |
+| STM32G4 | GPIO | 차단 밸브 H-bridge 4, end-switch 4, interlock 상태·reset 약 10, 모듈 MOD_OK ×2·PRESENT ×2·LS PGD ×2, float 2, 누수 2, tray 수위 1, 문 열림 1, damper 위치 1 | 약 33 |
 | ESP32 | I²C | SHT45 ×3(외기는 differential), SCD41, 잎 IR, 분광, 화분 온도, EZO ×4(절연), load cell(HX711은 2선 GPIO) | 2 bus |
 | ESP32 | UART | STM32 (+ STM32 bootloader 제어선 BOOT0·NRST) | 1 |
 | ESP32 | GPIO | 카메라 촬영 동기, HX711 | 3 |

@@ -1,4 +1,6 @@
-# 회로 상세 01 v1.4 — 입력 보호 · TEC 모듈 보호 · 이중 interlock (2026-12-11)
+# 회로 상세 01 v1.5 — 입력 보호 · TEC 모듈 보호 · 이중 interlock (2026-12-11)
+
+v1.5: REVIEW_017 — 입력 퓨즈 **15 A T(32 V DC 이상) + 입력 커넥터 ≥ 15 A**(10 A는 7.1 A 연속에서 derating 초과), 출력 범위 2.0 V 기준으로 정리, MOD_OK blanking·EN 직렬 저항(TEC 모듈 회로도 rev A)
 
 v1.4: 본딩 관련 fault 행 정리(양액 본딩 연속성·self-test, glycol loop 누설은 별도 경보 — DETAIL_03 v1.1). v1.3: 모듈 load switch R_S 6 → **5 mΩ**(저입력 fallback 7.3~8.2 A, DETAIL_02 §6-1), bus < 21 V 출력 상한 정책. v1.2: TCO 80 → **75 °C**(HP 계열 최대 운전 온도 80 °C, DETAIL_02 §0), V_SET 최소 출력 1.0 → **2.0 V**($R_b$ 66.5 kΩ, $R_e$ 1.24 kΩ — loop 이득 문제, DETAIL_02 §0)
 
@@ -11,7 +13,7 @@ v1.1: REVIEW_014(L-1~L-7) 반영 — hot NTC trip 70 °C·TCO 80 °C, V_SET을 �
 ### 0-1. TEC driver: LM5176 → **LM5175** (REVIEW_012 J-2 해결)
 - LM5176 datasheet는 CCM 동작만 기술하고, MODE 핀은 hiccup 선택만 함 → **DCM(diode emulation) 불가**. CCM에서는 인덕터 전류가 양방향이라, 정지 TEC의 Seebeck 전압(약 4 V)보다 낮은 지령에서 **역전류(cold면 가열, 입력 역급전)**가 생길 수 있음
 - LM5175: MODE 핀으로 **CCM/DCM 선택**. DCM에서는 인덕터 전류가 0이 되면 동기 FET를 꺼서 diode처럼 동작. soft-start 중에는 pre-biased 출력에서 역전류가 흐르지 않게 막음
-- LM5175 정격: VIN 3.5~42 V(abs 60 V), VOUT 0.8~55 V, 100~600 kHz, 외부 SYNC, ISNS 평균 전류 제한(50 mV), FB 기준 OVP → 이 설계(24 V 입력, 0.8~28 V 출력)에 그대로 맞음
+- LM5175 정격: VIN 3.5~42 V(abs 60 V), VOUT 0.8~55 V, 100~600 kHz, 외부 SYNC, ISNS 평균 전류 제한(50 mV), FB 기준 OVP → 이 설계(24 V 입력, 2.0~28.3 V 출력)에 그대로 맞음
 - **MODE = DCM + hiccup**(49.9 kΩ to AGND). 경부하 DCM, 중·고부하는 자연스럽게 CCM
 - 펌웨어 측 보완은 유지: 기동 전 V_OUT(Seebeck) 측정 → 그 값 이상에서 ramp, INA240 음전류 감지 차단
 
@@ -25,13 +27,13 @@ v1.1: REVIEW_014(L-1~L-7) 반영 — hot NTC trip 70 °C·TCO 80 °C, V_SET을 �
 ## 1. 입력 보호 체인
 
 ```
-DC jack(잠금형, ≥ 10 A) → 퓨즈 15 A time-lag → TVS → CM choke → LM74700 + FET(역접)
+입력 커넥터(잠금형, ≥ 15 A) → 퓨즈 15 A time-lag → TVS → CM choke → LM74700 + FET(역접)
  → LM5069-2 + FET(hot-swap·circuit breaker·UVLO/OVLO) → 24 V bus(bulk + π 필터) → 가지 fuse/PTC
 ```
 
 | 블록 | 부품·값 | 근거 |
 |---|---|---|
-| 퓨즈 | **10 A time-lag**(jack 정격 이하) | FET 단락 고장 등 최후 보호. 실제 단락은 breaker(µs급)가 먼저 차단, 정상 최대 7.1 A |
+| 퓨즈 | **15 A time-lag, 32 V DC 이상** | 연속 정격 약 75% × 50 °C derating 0.85~0.9 → 10 A는 약 6.5 A가 한계라 정상 7.1 A에서 피로 개방 위험. 15 A면 약 9.9 A. FET 단락 등 최후 보호, 실제 단락은 breaker가 먼저 차단. **I²t가 LM5069 FET SOA보다 위인지 확인** |
 | TVS | 정방향 SMCJ33A급(standoff 33 V, clamp 약 53 V < LM5175 VIN abs 60 V), 역방향 별도 단방향 TVS | LM74700 앱노트도 24 V에 단방향 2개 구성 권장(양방향 1개 부적합) |
 | 역접 보호 | **LM74700**(3.2~65 V, 역전압 −65 V, 순방향 20 mV 레귤레이션, 역전류 차단 0.45 µs) + N-FET | FET: **VDS ≥ 75 V**, VGS ≥ 15 V, Vth ≤ 2.5 V, RDS(on) **2.5~6 mΩ @ 4.5 V**(20~50 mV / 7~8 A) |
 | EMI | CM choke(≥ 10 A) + bus 측 π(세라믹 + bulk) | 입력측 C는 작게(hot-swap 앞 돌입 방지) |
@@ -55,9 +57,9 @@ DC jack(잠금형, ≥ 10 A) → 퓨즈 15 A time-lag → TVS → CM choke → L
 | 독립 OVP | V_OUT 별도 분압 + comparator, **30 V** | FB 경로 고장과 무관 |
 | 음전류 | INA240(양방향, 중점 기준) + comparator, 약 −0.2 A | DCM이 1차, 이것은 2차 |
 | **과전류** | 같은 INA240 출력 + comparator **6.0 A** (TEC I_max 6.3 A 이하) | ISNS 상한(최대 7.1 A)보다 낮게, MOD_OK로 (L-2) |
-| MOD_OK 구성 | PGOOD ∧ ¬OVP ∧ ¬음전류 ∧ ¬과전류 ∧ 모듈 NTC 정상 ∧ load switch PGD | |
+| MOD_OK 구성 | (기동 blanking ∨ PGOOD) ∧ ¬OVP ∧ ¬음전류 ∧ ¬과전류 ∧ 모듈 과온 아님 | blanking = EN 후 약 26 ms(REVIEW_017 R-1). load switch PGD는 메인에서 EN_A와 AND(R-7), 메인은 MOD_OK를 자기 EN_A 지연으로 자격 판정 |
 | MOD_OK | 모듈이 push-pull로 **high = 정상**, 메인 보드 pull-down | 커넥터 빠짐 = fault |
-| EN | 모듈 쪽 pull-down, active-high | |
+| EN | 모듈 쪽 10 kΩ 직렬 + 100 kΩ pull-down, active-high | local fault(FLT_N)가 diode로 EN을 끌어내림, 메인 push-pull과 경합 없음(R-2) |
 
 **V_SET 주입 — 전압-전류 sink 방식 (v1.1, L-2)**
 - v1의 "DAC 저전압 = 고출력" 주입은 STM32 DAC data register reset 값 0 때문에, 값을 쓰기 전에 DAC를 enable하면 28 V 지령이 나가는 빈틈이 있었음
@@ -140,7 +142,7 @@ $$V_{OUT} = 0.8\left(1+\frac{R_t}{R_b}\right) + \frac{V_{DAC}/10}{R_e}\,R_t$$
 
 ## 4. 남은 확인 항목
 0. HP-127-1.4-1.5-74(P) 개별 datasheet로 최대 운전 온도 80 °C 최종 확인
-1. LM5175: buck-boost 영역 DCM 동작, 최소 on-time(24 → 0.8 V), SYNC 상실 시 RT 복귀, EN·UVLO 임계, ISNS 공통모드(출력측 28 V), MODE 핀 읽는 시점
+1. LM5175: buck-boost 영역 DCM 동작, 최소 on-time(24 → 2.0 V), SYNC 상실 시 RT 복귀, EN·UVLO 임계, ISNS 공통모드(출력측 28 V), MODE 핀 읽는 시점
 2. LM5069: R_PWR 식·P_LIM 정확도 곡선, timer 전류, UVLO 21 µA sink·OVLO source 방향, -1 latch의 UVLO toggle 해제, GATE pull-down, PGD 임계 / FET SOA 곡선 대조
 2-1. LM74700: 실제 charge pump 구동 전압 기준 RDS(on)
 2-2. 74LVC1G123 외부 R/C 최소값·재트리거 정확도, TPS3850 SET 핀 timeout 옵션

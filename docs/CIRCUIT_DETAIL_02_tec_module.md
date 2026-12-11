@@ -1,4 +1,8 @@
-# 회로 상세 02 v1.1 — TEC driver 모듈 (LM5175) (2026-12-11)
+# 회로 상세 02 v1.3 — TEC driver 모듈 (LM5175) (2026-12-12)
+
+v1.3: **회로도 rev B** — REVIEW_018(FET footprint pad 불일치 수정, 커넥터 분리, ADC 범위·REF_OUT, SYNC AC 결합, NEG·OT 임계, 0 Ω/bead, hysteresis·snubber·gate R footprint) + LM5175 datasheet 확인(**외부 boot diode 필수**, VOSNS는 출력 커패시터, RT 150 kΩ = 174 kHz). §10 참조
+
+v1.2: **회로도 rev A 작성**(`hw/tec_module/`, ERC 0) + REVIEW_017 반영 — 입력 커패시터 100 V(≥ 60 V 규칙), 모듈 LDO LT3010(80 V), V_SET sink blanking(Q8)·base 저항 10 kΩ, MOD_OK blanking, BIAS 게이팅, AGND_S 10 Ω. §9 참조
 
 v1.1: REVIEW_015(M-1~M-6) 반영 — 모듈 load switch R_S 6 → 5 mΩ·저입력 출력 상한 정책, C_c 1.5 µF → 330 nF, 인덕터 포화 사양 강화(합금 분말), V_SET 최소 출력의 열적 의미 정정·EN 규칙, 모듈 LDO 60 V·INA240 내부 mid-supply REF·BIAS는 12 V 레일, 출력 polymer 50 V
 
@@ -43,13 +47,13 @@ LM5175 datasheet 수치는 2026-12-11 조회본 기준. 설계식 일부는 추�
 | R_CS (CS–CSG, 저측 FET 직렬) | **10 mΩ**, 1 W, Kelvin | buck valley 한계 5.3 / 7.6 / 9.8 A, boost peak 한계 11.9 / 17.0 / 22.1 A → 최소 한계(11.9 A)가 설계 peak 9.3 A의 1.28배 |
 | R_ISNS (출력, 평균 전류 제한 + INA240 공용) | **8 mΩ**, 1 W, 4단자 | 5.4 / 6.25 / 7.1 A |
 | FET ×4 (Q1·Q2 입력측, Q3·Q4 출력측) | 전부 **60 V**(공용), R_DS(on) ≤ 8 mΩ @ 6 V, Q_g ≤ 20 nC, plateau < 4 V | TI 권장(입력측 60 V, 출력측 20 V 이상). VCC 65 mA 한계: 4 × 20 nC × 200 kHz = 16 mA |
-| 입력 커패시터 | 50 V X7R 10 µF × 4 + 100 µF 50 V hybrid polymer(감쇠용) | buck RMS 최대 약 2.5 A. 모듈이 bulk를 자체 보유(K-4) |
+| 입력 커패시터 | **100 V** X7R 10 µF × 4 + 100 µF **63 V** hybrid polymer(감쇠용) — VIN 부품 ≥ 60 V 규칙 | buck RMS 최대 약 2.5 A. 모듈이 bulk를 자체 보유(K-4) |
 | 출력 커패시터 | 50 V X7R 10 µF × 4 + 100 µF **50 V** polymer × 2 (유효 약 220 µF, ESR 약 10 mΩ) | §4 ripple. boost 최악 ripple 전류 약 3.7 A rms(2개 분담) 이상 정격 (M-5) |
 | C_SS | **68 nF** → 10.9 ms | $t_{SS} = C_{SS}\cdot 0.8\,\text{V}/5\,\mu\text{A}$ |
 | C_SLOPE | 220 pF 초기값 | TI 예제 100 pF, 재구성 식 약 235 pF → quickstart로 확정 |
-| BIAS | **메인 보드 12 V 레일을 커넥터로 공급**(+1 µF) | V_OUT 연결은 fallback에서 V_OUT > VIN이라 이득이 없고 Seebeck 영향도 받음. 12 V면 VCC LDO 손실 약 0.4 → 0.1 W (M-5) |
+| BIAS | **메인 보드 12 V 레일을 커넥터로 공급**(+1 µF), 모듈 VIN이 있을 때만 P-FET + diode로 인가(R-4) | V_OUT 연결은 fallback에서 V_OUT > VIN이라 이득이 없고 Seebeck 영향도 받음. 12 V면 VCC LDO 손실 약 0.4 → 0.1 W (M-5) |
 | VCC | 1 µF to PGND | datasheet 필수 |
-| EN/UVLO | 모듈 쪽 100 kΩ pull-down + 1 µs RC, 독립 OVP·과전류 comparator가 open-drain으로 끌어내림 | operating 임계 1.23 V, shutdown < 0.4 V |
+| EN/UVLO | 커넥터 EN → 10 kΩ → EN, 100 kΩ pull-down + 100 pF, comparator 4개(FLT_N)가 BAT54로 끌어내림 | operating 임계 1.23 V, shutdown < 0.4 V |
 
 **FB와 V_SET (전류 sink)**
 - $R_t$ = 100 kΩ, $R_b$ = **66.5 kΩ** → $V_{OUT,min} = 0.8\,(1 + R_t/R_b) = 2.00$ V
@@ -118,3 +122,44 @@ $$f_{RHP} = \frac{R_{OUT}(1-D)^2}{2\pi L}$$
 2. LM5175: 최소 on-time, RT–주파수 식, SYNC 상실 시 RT 복귀, buck-boost 전이 구간의 DCM 동작, MODE 핀 판독 시점, SLOPE 식
 3. SIMPLIS 또는 quickstart로 loop 안정성(18 / 24 / 30 V 입력 × 2 / 17 / 28 V 출력)
 4. T8에 추가: 최저 출력 연속 동작, DCM 진입·역전류 없음, SYNC 상실, 모듈 손실 온도, V_SET 기동 순서
+
+## 9. 회로도 rev A (2026-12-11, `hw/tec_module/`)
+- KiCad 10, A2 1장, 부품 101개, net 61개, **ERC 0건(전 등급)**, netlist는 생성기 의도와 100% 일치(스크립트 비교)
+- 생성기 `hw/build_tec_module.py`(심볼·footprint는 KiCad 표준 라이브러리). 산출물: `.kicad_sch/.kicad_pro`, PDF, PNG, BOM(Spec 열), netlist
+
+| 블록 | 구현 |
+|---|---|
+| 커넥터 J1 (2×10 keyed) | VIN 1~4, PGND 5~8, 9 +12V, 10 AGND_S(10 Ω 직렬), 11 SYNC, 12 EN, 13 V_SET, 14 I_SNS, 15 V_OUT_MON, 16 MOD_NTC, 17 MOD_OK, 18 PRESENT(짧은 핀 → PGND), 19·20 TCO |
+| 커넥터 J2 (Mini-Fit Jr 2×3) | TEC+ ×2, TEC− ×2, TCO ×2 |
+| 모듈 3.3 V | LT3010(80 V, 50 mA) 16.2 k / 10 k → 3.34 V |
+| 독립 보호 | TLV7041 ×4 open-drain wired-AND(FLT_N): OVP(VOUT/15 vs 2.00 V = 30 V), OC(2.605 V = 5.97 A), NEG(1.614 V = −0.23 A), OT(모듈 NTC vs 0.216 V ≈ 100 °C). 임계는 3V3_MOD 분압(INA240 mid-supply와 ratiometric) |
+| 기동 blanking (R-1) | EN → 100 k / 330 nF → 74LVC1G14 → BLANK(약 26 ms, BAT54로 빠른 해제). MOD_OK = FLT_N ∧ (BLANK ∨ PGOOD) |
+| V_SET sink | 90.9 k / 10 k + 100 nF → TLV9001 → 10 kΩ → MMBT3904, R_e 1.24 k. **BLANK 동안 2N7002로 지령 0** (S-5) |
+| FET | CSD18563Q5A ×4 (60 V) — 후보, Rds·Qg 조건 충족 확인 필요 |
+
+- 남은 값: RT(약 175 kHz), SLOPE(220 pF) — datasheet 식·quickstart로 확정
+- 메인 보드에서 처리할 것: MOD_OK 자격 판정(EN_A 지연), PRESENT 별도 fault, LM5175 EN = EN_A ∧ 모듈 LS PGD, 모듈 LS UVLO 100 nF(R-5)
+
+## 10. 회로도 rev B (2026-12-12) — REVIEW_018 + datasheet 확인 반영
+- 부품 124개, net 70개, **ERC 0건**, netlist 의도 일치, **심볼 pin ↔ footprint pad 자동 검사 통과**(생성기에 추가, rev A의 FET 불일치를 검출함을 확인)
+
+| 항목 | rev A | rev B | 근거 |
+|---|---|---|---|
+| FET footprint | VSONP-8 (pad 번호 불일치 → S-D 단락) | 심볼 기본 TDSON-8-1 (pad 1~3 S, 4 G, 5 D). TI DQJ 랜드와 치수 대조 필요 | T-1 |
+| bootstrap diode | 없음 | **D4, D5 BAT46WJ(100 V)** VCC → BOOT1/2 | datasheet: 내장 diode 없음 |
+| VOSNS | VOUT(shunt 뒤) | **VOUT_INT**(출력 커패시터) | datasheet |
+| RT | 미정 | **150 kΩ**, $f = 1/(R_T \cdot 37\,pF + 200\,ns)$ = 174 kHz | datasheet |
+| SYNC | 100 Ω DC 결합 | 1 k / 3.3 k 감쇠 + **100 pF* AC 결합**(핀 ≤ 3.3 V peak, 임계 2.1/1.2 V, 펄스 75~500 ns) | T-4, datasheet |
+| 커넥터 | 2×10 핀헤더(비keyed) | **J1 Mini-Fit Jr 2×2 전원 + J3 keyed box header 2×8 신호** | T-2 |
+| I_SNS 출력 | 그대로(최대 2.79 V) | ×0.698(4.32 k/10 k) → 최대 1.96 V, **REF_OUT** = 0.348 × 3V3_MOD, 메인은 차동 + EN low에서 영점 보정 | T-3 |
+| MOD_NTC 출력 | 0~3.34 V | ×0.698(43.2 k/100 k) → open 2.33 V | T-3 |
+| V_OUT_MON | ÷12 | ÷13 (28.3 V → 2.18 V) | T-3 |
+| NEG 임계 | 10.0 k/9.76 k (실제 −0.13 A) | **10.2 k**/9.76 k → −0.23 A | T-5 |
+| OT 임계 | ~100 °C | **~90 °C**(R33 107 k) | T-10 |
+| 출력 ferrite | 1812 bead 직렬 | **0 Ω 2512 실장** + bead DNP 병렬 | T-6 |
+| 추가 footprint | — | gate 0 Ω ×4, SW snubber RC ×2 DNP, comparator hysteresis 4.7 MΩ ×2 DNP | T-7, T-8 |
+
+- EN shutdown 임계는 0.7 V(0.55~0.97 V)로 확인 → D1(BAT54)로 끌어내린 0.35~0.45 V는 확실히 shutdown(T-10 해소). EN 대기 pull-up 2 µA × 100 kΩ = 0.2 V → 커넥터 빠짐 시에도 shutdown
+- PGOOD: FB −9 % / +10 %, pull-up ≤ 8 V(3.3 V 사용 OK), 지연 없음 → 모듈 blanking 26 ms가 필요한 이유 재확인
+- BIAS 권장 8~36 V(11.5 V 사용 OK), VCC 1 µF 필수(일치)
+- **남은 확인**: SLOPE 식(datasheet 식 25 판독 불가, 예시 100 pF @ 4.7 µH·8 mΩ → 15 µH에서는 더 큰 C 방향), 최소 on/off time(미기재), SYNC 고착 시 동작, RT 핀 DC 전압(SYNC 감쇠 확정용), LT3010 ~SHDN 직결 허용, TDSON-8-1 ↔ TI DQJ 랜드 치수

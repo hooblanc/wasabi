@@ -2,6 +2,8 @@
 
 기준: DESIGN_BASELINE v1.6, REVIEW_006 (Go). v2 대비 변경: TEC driver를 LM5176으로 확정 (D48), pump는 bench 비교 후 확정 (D49).
 
+> **2026-12-11 주의**: TEC driver는 이후 **LM5175**로 변경됨(D69, DETAIL_01 §0-1). 출력 범위는 2.0~28.3 V. 아래 LM5176 서술은 이력으로 남김.
+
 ## 1. TEC (v1 유지)
 - 1순위 TE Technology HP-127-1.4-1.5-74 (50 °C 기준 재유도해도 1순위 유지, REVIEW_005 B). **제조사 datasheet(Th 50 °C 곡선)·국내 조달 경로 확보 필요**
 - 예비 Laird CP14,127,045 (단일 string 전압 여유 큼, 정상 전력 약 +35 W)

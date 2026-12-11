@@ -128,7 +128,8 @@ v1 대비 변경: T4 coil 시험 재설계(G-1), hot box 사양 보강·실제 �
 - 누수 센서(냉수 구역, bay), tray 넘침, 밸브 위치 불일치 경보
 - **합격**: 모든 보호가 MCU 정지 상태(펌웨어 hang 모의)에서도 동작
 
-### T8. TEC driver (LM5176, f_sw 150~200 kHz)
+### T8. TEC driver (LM5175 모듈 rev A, f_sw 200 kHz SYNC)
+- 회로도: `hw/tec_module/`. 추가 항목: 기동 blanking 26 ms 동안 MOD_OK 유지·V_SET 0, BIAS 게이팅(모듈 VIN 없을 때 BIAS 0 V), EN 경합 없음(R16), 최저 출력 2.0 V 연속 동작
 - **최저 출력 연속 동작 (G-8)**: 24 V 입력, 출력 0.8 / 1.0 / 1.5 V에서 pulse skipping·불안정 없음, 최소 on-time 여유 확인 (오실로스코프 SW node)
 - 최저 출력 근처 연속 운전 가능 전류, ripple(목표 ≤ 10% p-p), 효율 (출력 10 / 50 / 100%)
 - string staging 전환(1 ↔ 2 string) 시 수온 과도 변동 ≤ ±0.3 °C
